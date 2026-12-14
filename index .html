@@ -1,0 +1,3991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendEase Portal — Vision College of Management</title>
+  <style>
+    /* =====================================================================
+     * DESIGN TOKENS & BASE STYLES (Zero external CDN/font dependencies)
+     * ===================================================================== */
+    :root {
+      --bg-body: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #161f30;
+      --bg-input: #0c1322;
+      --border: #243047;
+      --border-strong: #334363;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --green: #059669;
+      --green-hover: #047857;
+      --rose: #e11d48;
+      --rose-hover: #be123c;
+      --amber: #d97706;
+      --amber-hover: #b45309;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 14px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Login Card Layout */
+    .login-wrap {
+      min-height: calc(100vh - 28px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: #60a5fa;
+      font-weight: 500;
+    }
+
+    /* Left: Student Portal (Green) | Right: Faculty / Admin (Blue) */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      padding: 10px 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .mode-btn.active-student {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .mode-btn.active-staff {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Banners */
+    .banner {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .banner-green {
+      background: rgba(5, 150, 105, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    .banner-blue {
+      background: rgba(37, 99, 235, 0.14);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #bfdbfe;
+    }
+
+    .banner-rose {
+      background: rgba(225, 29, 72, 0.16);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+
+    .banner-amber {
+      background: rgba(217, 119, 6, 0.15);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #3b82f6;
+    }
+
+    .pin-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pin-box input {
+      padding-right: 42px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.16s ease;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-blue { background: var(--blue); }
+    .btn-blue:hover:not(:disabled) { background: var(--blue-hover); }
+
+    .btn-green { background: var(--green); }
+    .btn-green:hover:not(:disabled) { background: var(--green-hover); }
+
+    .btn-rose { background: var(--rose); }
+    .btn-rose:hover:not(:disabled) { background: var(--rose-hover); }
+
+    .btn-amber { background: var(--amber); }
+    .btn-amber:hover:not(:disabled) { background: var(--amber-hover); }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+    .btn-ghost:hover:not(:disabled) { background: #1f2b42; }
+
+    .demo-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Header & Badges */
+    .topbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .topbar-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .badge-green { background: rgba(5, 150, 105, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-rose { background: rgba(225, 29, 72, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge-amber { background: rgba(217, 119, 6, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    /* 4-Tab Bar */
+    .tabs-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .tabs-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab-btn {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--blue);
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-urgent {
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .card-guard {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 740px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .stat-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .item-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .item-box.pending-highlight {
+      border-color: rgba(244, 63, 94, 0.55);
+      background: rgba(225, 29, 72, 0.08);
+    }
+
+    .item-box.gate-opened-highlight {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(5, 150, 105, 0.09);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .chip-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: #f43f5e;
+      color: #fecdd3;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .step-card.done-green {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .step-card.done-blue {
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .att-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .att-btn {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .att-btn.sel-P {
+      background: rgba(5, 150, 105, 0.25);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+
+    .att-btn.sel-A {
+      background: rgba(225, 29, 72, 0.25);
+      border-color: #f43f5e;
+      color: #fecdd3;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .empty-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .empty-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 590px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #3b82f6;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .inline-link-btn {
+      background: transparent;
+      border: none;
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ===================================================================== -->
+    <!-- LOGIN VIEW: Student Portal (Left) & Faculty / Admin (Right)           -->
+    <!-- ===================================================================== -->
+    <section id="loginView" class="login-wrap">
+      <div class="login-card">
+        <div class="brand-row">
+          <div class="brand-logo">A</div>
+          <div>
+            <div class="brand-title">AttendEase Portal</div>
+            <div class="brand-sub" id="loginCollegeName">Vision College of Management</div>
+          </div>
+        </div>
+
+        <!-- Left: Student Portal (Green) | Right: Faculty / Admin (Blue) -->
+        <div class="mode-switch">
+          <button type="button" id="modeStudentBtn" class="mode-btn active-student" onclick="switchLoginMode('student')">
+            Student Portal
+          </button>
+          <button type="button" id="modeStaffBtn" class="mode-btn" onclick="switchLoginMode('staff')">
+            Faculty / Admin
+          </button>
+        </div>
+
+        <div id="loginInfoBox" class="banner banner-green">
+          Student Portal: View attendance, classes &amp; fees, change PIN, send urgent leave alerts to HOD, and track live Gate Pass &amp; Gate Guard exit status.
+        </div>
+
+        <div id="loginErrorBox" class="banner banner-rose hidden"></div>
+
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+          <!-- Student Login -->
+          <div id="studentFields">
+            <div class="form-group">
+              <label for="studentRollInput">Roll Number *</label>
+              <input type="text" id="studentRollInput" placeholder="e.g. BCA1-02" autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="studentPinInput">Student PIN (4 digits) *</label>
+              <div class="pin-box">
+                <input type="password" id="studentPinInput" placeholder="Enter 4-digit PIN (e.g. 1002)" autocomplete="current-password" />
+                <button type="button" class="eye-btn" onclick="togglePasswordVisibility('studentPinInput')" aria-label="Toggle PIN visibility">👁</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Faculty / Admin / Guard Login -->
+          <div id="staffFields" class="hidden">
+            <div class="form-group">
+              <label for="staffUsername">Registered ID / Username *</label>
+              <input type="text" id="staffUsername" placeholder="e.g. aditya, admin, or guard" autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="staffPin">Security PIN *</label>
+              <div class="pin-box">
+                <input type="password" id="staffPin" placeholder="Enter security PIN (e.g. 1111 / 2222 / 3333)" autocomplete="current-password" />
+                <button type="button" class="eye-btn" onclick="togglePasswordVisibility('staffPin')" aria-label="Toggle PIN visibility">👁</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-green btn-full">
+            View My Student Portal →
+          </button>
+        </form>
+
+        <!-- Optional Cloud Sync URL Configurator on Login -->
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="toggleLoginCloudConfig()">
+            ☁ Configure Cloud Sync URL (Optional)
+          </button>
+          <div id="loginCloudPanel" class="hidden" style="margin-top:10px;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="loginCloudUrlInput">Firebase Realtime Database Root URL</label>
+              <input type="url" id="loginCloudUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-blue btn-sm" onclick="saveCloudUrlFromLogin()">Save &amp; Test Sync</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="clearCloudUrlConfig()">Clear URL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-box">
+          <div style="font-weight:700;color:#e2e8f0;margin-bottom:3px;">Demo Credentials:</div>
+          <div>• Student: <strong>BCA1-01</strong> / <strong>1001</strong> (Aarav) · <strong>BCA1-02</strong> / <strong>1002</strong> (Priya)</div>
+          <div>• Faculty / HOD: <strong>aditya</strong> / <strong>1111</strong> · Admin: <strong>admin</strong> / <strong>2222</strong></div>
+          <div>• Gate Guard: <strong>guard</strong> / <strong>3333</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PORTAL DASHBOARD VIEW                                                 -->
+    <!-- ===================================================================== -->
+    <section id="portalView" class="hidden">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="avatar" id="headerAvatar">P</div>
+          <div>
+            <div class="topbar-title-row">
+              <span class="topbar-title" id="headerCollegeName">Vision College of Management</span>
+              <span class="badge badge-green" id="headerRoleBadge">Read-Only</span>
+              <span class="badge badge-rose hidden" id="headerUrgentBadge">Pending HOD: 0</span>
+              <span class="badge badge-amber" id="headerCloudBadge">Cloud: Local Only</span>
+            </div>
+            <div class="topbar-sub" id="headerUserMeta">Priya Verma · BCA1-02 (BCA 1st Year · Sec A)</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="syncNowManual()">
+            ☁ Sync Now
+          </button>
+          <button type="button" id="manageClassesHeaderBtn" class="btn btn-ghost btn-sm hidden" onclick="openClassManagerModal()">
+            🏫 + Add Class / Section
+          </button>
+          <button type="button" id="addStudentHeaderBtn" class="btn btn-blue btn-sm hidden" onclick="openAddStudentModal()">
+            + Add Student
+          </button>
+          <button type="button" id="guardDeskHeaderBtn" class="btn btn-amber btn-sm hidden" onclick="openGateGuardModal()">
+            🚧 Gate Guard Desk
+          </button>
+          <button type="button" id="changePinBtn" class="btn btn-ghost btn-sm" onclick="openChangeStudentPinModal()">
+            🔑 Change My PIN
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openBackupModal()">
+            ⚙ Backup &amp; Cloud Sync
+          </button>
+          <button type="button" class="btn btn-rose btn-sm" onclick="logoutUser()">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- 4-Tab Navigation -->
+      <nav class="tabs-4" aria-label="Main Portal Sections">
+        <button type="button" id="tab-overview" class="tab-btn active" onclick="switchTab('overview')">
+          📊 Overview
+        </button>
+        <button type="button" id="tab-fees" class="tab-btn" onclick="switchTab('fees')">
+          💰 Fees &amp; Fines
+        </button>
+        <button type="button" id="tab-subjects" class="tab-btn" onclick="switchTab('subjects')">
+          📚 Subjects &amp; Log
+        </button>
+        <button type="button" id="tab-tests" class="tab-btn" onclick="switchTab('tests')">
+          📝 Mock Tests
+        </button>
+      </nav>
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: OVERVIEW                                                     -->
+      <!-- =================================================================== -->
+      <section id="panel-overview">
+        <!-- STUDENT URGENT LEAVE + 3-STEP LIVE TRACKER -->
+        <div id="studentUrgentSection" class="card card-urgent">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🚨 Emergency / Urgent Leave &amp; Direct Gate Pass</h2>
+              <p class="card-sub">Submit urgent leave with preset or custom reason, duration, and date. Tracks live approval &amp; gate exit.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="syncNowManual()">
+              🔄 Refresh Live Status
+            </button>
+          </div>
+
+          <div class="chip-row" role="group" aria-label="Quick Urgent Reasons">
+            <button type="button" class="chip-btn active" data-chip="Fever / Health Issue" onclick="selectUrgentChip('Fever / Health Issue')">🤒 Fever / Health Issue</button>
+            <button type="button" class="chip-btn" data-chip="Urgent Call from Home" onclick="selectUrgentChip('Urgent Call from Home')">📞 Urgent Call from Home</button>
+            <button type="button" class="chip-btn" data-chip="Family Emergency" onclick="selectUrgentChip('Family Emergency')">🏠 Family Emergency</button>
+            <button type="button" class="chip-btn" data-chip="Medical / Hospital Visit" onclick="selectUrgentChip('Medical / Hospital Visit')">🏥 Medical / Hospital Visit</button>
+            <button type="button" class="chip-btn" data-chip="Other" onclick="selectUrgentChip('Other')">⚡ Other</button>
+          </div>
+
+          <form onsubmit="handleSendUrgentLeave(event)">
+            <div class="grid-4">
+              <div class="form-group">
+                <label for="urgentCategorySelect">Reason Preset *</label>
+                <select id="urgentCategorySelect" onchange="handleUrgentCategoryChange(this.value)">
+                  <option value="Fever / Health Issue">Fever / Health Issue</option>
+                  <option value="Urgent Call from Home">Urgent Call from Home</option>
+                  <option value="Family Emergency">Family Emergency</option>
+                  <option value="Medical / Hospital Visit">Medical / Hospital Visit</option>
+                  <option value="Other">Other (Custom)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="urgentReasonInput">Reason (Preset or Custom) *</label>
+                <input type="text" id="urgentReasonInput" value="Fever / Health Issue" placeholder="Enter reason" />
+              </div>
+              <div class="form-group">
+                <label for="urgentDurationSelect">Duration *</label>
+                <select id="urgentDurationSelect">
+                  <option value="Today Only / Immediate Exit">Today Only / Immediate Exit</option>
+                  <option value="1 Day">1 Day</option>
+                  <option value="2 Days">2 Days</option>
+                  <option value="3 Days">3 Days</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="urgentDateInput">Date *</label>
+                <input type="date" id="urgentDateInput" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="urgentNoteInput">Note / Brief Details for HOD &amp; Gate Guard *</label>
+              <input type="text" id="urgentNoteInput" placeholder="e.g. Fever since morning, going home / Urgent call from parents" />
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <span class="card-sub">Automatically forwards Gate Pass details to HOD/Faculty and Gate Guard desk.</span>
+              <button type="submit" class="btn btn-rose">🚨 Send Urgent Leave &amp; Get Gate Pass</button>
+            </div>
+          </form>
+
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+            <div class="card-header" style="margin-bottom:10px;">
+              <h3 class="card-title" style="font-size:15px;">Live 3-Step Urgent Leave &amp; Gate Pass Tracker</h3>
+              <span class="card-sub">1. Pending HOD → 2. Approved &amp; Informed by HOD → 3. Gate Opened — Exited</span>
+            </div>
+            <div id="studentGatePassList"></div>
+          </div>
+        </div>
+
+        <!-- DEDICATED GATE GUARD DESK (Primary view for Gate Guard role) -->
+        <div id="guardPrimarySection" class="card card-guard hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" style="color:#fcd34d;">🚧 Gate Guard Desk — Incoming Urgent Gate Passes</h2>
+              <p class="card-sub">Review HOD approval status and click <strong>Open Gate &amp; Log Exit</strong> to mark Gate Opened — Exited.</p>
+            </div>
+            <span id="guardQueueBadge" class="badge badge-amber">0 Awaiting Gate Open</span>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="guardInlineNameInput">Duty Guard Name</label>
+              <input type="text" id="guardInlineNameInput" value="Ramesh Guard (Main Gate)" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="guardInlineGateSelect">Active Gate Checkpoint</label>
+              <select id="guardInlineGateSelect">
+                <option value="Main Gate">Main Gate</option>
+                <option value="North Campus Gate">North Campus Gate</option>
+                <option value="Hostel & Academic Gate">Hostel &amp; Academic Gate</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="guardInlinePassList"></div>
+        </div>
+
+        <!-- HOD / FACULTY / ADMIN URGENT LEAVE APPROVAL PANEL -->
+        <div id="staffUrgentTrackerSection" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📡 Urgent Leave Alerts &amp; Gate Pass Desk (HOD / Faculty)</h2>
+              <p class="card-sub">Approve &amp; mark student urgent leaves informed, and track live Gate Guard exit status.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span id="staffUrgentSummaryBadge" class="badge badge-rose">0 Pending HOD</span>
+              <button type="button" class="btn btn-green btn-sm" onclick="openGateGuardModal()">
+                🚧 Gate Guard Desk
+              </button>
+            </div>
+          </div>
+          <div id="staffUrgentLiveList"></div>
+        </div>
+
+        <!-- Overview Stats Grid -->
+        <div id="overviewStatsGrid" class="grid-4" style="margin-bottom:16px;"></div>
+
+        <!-- 1. DIRECT FACULTY ATTENDANCE REGISTER (Overview Tab for Faculty / HOD / Admin) -->
+        <div id="staffAttendanceSection" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📋 Faculty Attendance Register</h2>
+              <p class="card-sub">Select Class, Section, Date, and Subject; toggle Present (P) / Absent (A) per student and save.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="markAllVisibleAttendance('P')">Mark All Present</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="markAllVisibleAttendance('A')">Mark All Absent</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="attClassFilter">Class</label>
+              <select id="attClassFilter" onchange="handleAttClassFilterChange()">
+                <option value="ALL">All Classes</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="attSectionFilter">Section</label>
+              <select id="attSectionFilter" onchange="renderOverviewAttendanceAndRoster()">
+                <option value="ALL">All Sections</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="attSessionDate">Date *</label>
+              <input type="date" id="attSessionDate" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="attSubjectInput">Subject *</label>
+              <input type="text" id="attSubjectInput" placeholder="e.g. Mathematics / DBMS" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="attSearchInput">Search Name / Roll No</label>
+              <input type="text" id="attSearchInput" placeholder="Filter by student name or roll no..." oninput="renderOverviewAttendanceAndRoster()" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="attLowFilter">Attendance Threshold Filter</label>
+              <select id="attLowFilter" onchange="renderOverviewAttendanceAndRoster()">
+                <option value="ALL">All Students</option>
+                <option value="LOW">Low Attendance (&lt;75%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="studentAttendanceRegisterGrid" class="grid-2" style="margin-bottom:14px;"></div>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="button" class="btn btn-green" onclick="saveAttendanceSession('overview')">
+              ✓ Save Attendance
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. DIRECT STUDENT DIRECTORY & ROSTER (Overview Tab for Faculty / HOD / Admin) -->
+        <div id="staffRosterSection" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">👥 Student Directory &amp; Roster</h2>
+              <p class="card-sub">Add new students, assign Class &amp; Section, and edit or delete student records directly.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openClassManagerModal()">
+                🏫 + Add Class / Section
+              </button>
+              <button type="button" class="btn btn-blue btn-sm" onclick="openAddStudentModal()">
+                + Add Student
+              </button>
+            </div>
+          </div>
+
+          <div id="overviewRosterGrid" class="grid-2"></div>
+        </div>
+
+        <!-- STUDENT ACADEMIC SUMMARY -->
+        <div id="studentAcademicSummary" class="card"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: FEES & FINES + CLASS/SECTION & STUDENT DIRECTORY             -->
+      <!-- =================================================================== -->
+      <section id="panel-fees" class="hidden">
+        <div id="feesActionBar" class="card hidden">
+          <div class="card-header" style="margin-bottom:0;">
+            <div>
+              <h2 class="card-title">Fees, Fines &amp; Class/Section Directory</h2>
+              <p class="card-sub">Manage classes &amp; sections, add/edit students, record fee payments, and update fines.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="feesSearchInput" placeholder="Search name, roll, class, sec..." style="width:185px;" oninput="renderFeesAndFines()" />
+              <select id="feesClassFilter" style="width:auto;" onchange="handleFeesClassFilterChange()">
+                <option value="ALL">All Classes</option>
+              </select>
+              <select id="feesSectionFilter" style="width:auto;" onchange="renderFeesAndFines()">
+                <option value="ALL">All Sections</option>
+              </select>
+              <button type="button" class="btn btn-ghost" onclick="openClassManagerModal()">
+                🏫 + Add Class / Section
+              </button>
+              <button type="button" class="btn btn-blue" onclick="openAddStudentModal()">
+                + Add Student
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feesCardsGrid" class="grid-2"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: SUBJECTS & LOG + ATTENDANCE SESSION LOGS & REVERT            -->
+      <!-- =================================================================== -->
+      <section id="panel-subjects" class="hidden">
+        <!-- Attendance Sessions Log & Count Revert Card -->
+        <div id="staffSessionsSection" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🕒 Logged Attendance Sessions</h2>
+              <p class="card-sub">Deleting any session automatically reverts student attendance counts.</p>
+            </div>
+          </div>
+          <div id="attendanceSessionsList" class="grid-2"></div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Subjects -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Subjects</h2>
+                <p class="card-sub">Class &amp; Section wise subjects list.</p>
+              </div>
+            </div>
+
+            <form id="addSubjectForm" class="hidden" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border);" onsubmit="handleAddSubject(event)">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="subjClassSelect">Class *</label>
+                  <select id="subjClassSelect" onchange="syncSectionDropdown('subjClassSelect', 'subjSectionSelect', true)"></select>
+                </div>
+                <div class="form-group">
+                  <label for="subjSectionSelect">Section *</label>
+                  <select id="subjSectionSelect"></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subjNameInput">Subject Name *</label>
+                <input type="text" id="subjNameInput" placeholder="e.g. Data Structures" />
+              </div>
+              <div class="form-group">
+                <label for="subjFacultyInput">Faculty Name *</label>
+                <input type="text" id="subjFacultyInput" placeholder="e.g. Prof. Aditya Pal" />
+              </div>
+              <button type="submit" class="btn btn-blue btn-full">Add Subject</button>
+            </form>
+
+            <div id="subjectsList" class="grid-2"></div>
+          </div>
+
+          <!-- Teaching Log -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Teaching Log</h2>
+                <p class="card-sub">Daily topics covered and homework by class &amp; section.</p>
+              </div>
+            </div>
+
+            <form id="addTeachingLogForm" class="hidden" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border);" onsubmit="handleAddTeachingLog(event)">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="logClassSelect">Class *</label>
+                  <select id="logClassSelect" onchange="syncSectionDropdown('logClassSelect', 'logSectionSelect', true)"></select>
+                </div>
+                <div class="form-group">
+                  <label for="logSectionSelect">Section *</label>
+                  <select id="logSectionSelect"></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="logSubjectInput">Subject *</label>
+                <input type="text" id="logSubjectInput" placeholder="e.g. Mathematics" />
+              </div>
+              <div class="form-group">
+                <label for="logTopicInput">Topic Covered *</label>
+                <input type="text" id="logTopicInput" placeholder="Topic covered in class" />
+              </div>
+              <div class="form-group">
+                <label for="logHomeworkInput">Homework / Assignment</label>
+                <input type="text" id="logHomeworkInput" placeholder="Optional assignment note" />
+              </div>
+              <button type="submit" class="btn btn-green btn-full">Save Teaching Log</button>
+            </form>
+
+            <div id="teachingLogsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: MOCK TESTS                                                   -->
+      <!-- =================================================================== -->
+      <section id="panel-tests" class="hidden">
+        <div id="addMockTestCard" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Record Mock Test Result</h2>
+              <p class="card-sub">Enter student assessment score and maximum marks.</p>
+            </div>
+          </div>
+          <form onsubmit="handleAddMockTest(event)" class="grid-2">
+            <div class="form-group">
+              <label for="testStudentSelect">Student *</label>
+              <select id="testStudentSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="testTitleInput">Test Title *</label>
+              <input type="text" id="testTitleInput" placeholder="e.g. Matrices & Linear Algebra Assessment" />
+            </div>
+            <div class="form-group">
+              <label for="testScoreInput">Marks Obtained *</label>
+              <input type="number" id="testScoreInput" min="0" step="0.5" placeholder="e.g. 44" />
+            </div>
+            <div class="form-group">
+              <label for="testMaxInput">Maximum Marks *</label>
+              <input type="number" id="testMaxInput" min="1" step="0.5" placeholder="e.g. 50" />
+            </div>
+            <div class="form-group" style="grid-column:1 / -1;margin-bottom:0;">
+              <button type="submit" class="btn btn-blue">Save Mock Test Score</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Mock Test Results</h2>
+              <p class="card-sub">Assessment scores and pass/fail status.</p>
+            </div>
+          </div>
+          <div id="mockTestsList" class="grid-2"></div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CLASS & SECTION MANAGER MODAL (+ Add Class / Section)                 -->
+  <!-- ===================================================================== -->
+  <div id="classManagerModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">🏫 Manage Classes &amp; Sections</h3>
+        <button type="button" class="close-btn" onclick="closeModal('classManagerModal')">✕</button>
+      </div>
+
+      <form onsubmit="handleAddClassOrSection(event)" style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="newClassNameInput">Class Name (New or Existing) *</label>
+            <input type="text" id="newClassNameInput" list="existingClassesDatalist" placeholder="e.g. BCA 2nd Year or MCA 1st Year" />
+            <datalist id="existingClassesDatalist"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="newSectionsInput">Sections (Comma Separated) *</label>
+            <input type="text" id="newSectionsInput" placeholder="e.g. A, B, C" value="A, B" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-green btn-full">+ Save Class &amp; Sections</button>
+      </form>
+
+      <div>
+        <div class="card-title" style="font-size:14.5px;margin-bottom:10px;">Configured Classes &amp; Sections</div>
+        <div id="configuredClassesList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADD / EDIT STUDENT MODAL (Name, Roll, Class, Section, PIN, Classes, Fee) -->
+  <!-- ===================================================================== -->
+  <div id="studentModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="studentModalTitle">Add Student</h3>
+        <button type="button" class="close-btn" onclick="closeModal('studentModal')">✕</button>
+      </div>
+      <form id="studentForm" onsubmit="handleSaveStudent(event)">
+        <input type="hidden" id="editingStudentId" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="stuNameInput">Full Name *</label>
+            <input type="text" id="stuNameInput" placeholder="Student full name" />
+          </div>
+          <div class="form-group">
+            <label for="stuRollInput">Roll Number *</label>
+            <input type="text" id="stuRollInput" placeholder="e.g. BCA1-03" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="stuClassSelect">Class *</label>
+              <button type="button" class="inline-link-btn" onclick="openClassManagerModal()">+ Add Class/Sec</button>
+            </div>
+            <select id="stuClassSelect" onchange="syncSectionDropdown('stuClassSelect', 'stuSectionSelect', false)"></select>
+          </div>
+          <div class="form-group">
+            <label for="stuSectionSelect">Section *</label>
+            <select id="stuSectionSelect"></select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="stuPinInput">4-Digit PIN (min 4 chars) *</label>
+            <input type="text" id="stuPinInput" placeholder="e.g. 1003" />
+          </div>
+          <div class="form-group">
+            <label for="stuTotalClassesInput">Total Classes *</label>
+            <input type="number" id="stuTotalClassesInput" min="0" value="30" />
+          </div>
+          <div class="form-group">
+            <label for="stuAttendedClassesInput">Attended Classes *</label>
+            <input type="number" id="stuAttendedClassesInput" min="0" value="24" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="stuFeePaidInput">Fee Paid (₹) *</label>
+            <input type="number" id="stuFeePaidInput" min="0" value="30000" />
+          </div>
+          <div class="form-group">
+            <label for="stuFeeDueInput">Fee Due (₹) *</label>
+            <input type="number" id="stuFeeDueInput" min="0" value="15000" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="stuFineInput">Current Fine (₹)</label>
+            <input type="number" id="stuFineInput" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="stuFineReasonInput">Fine Reason (required if fine &gt; 0)</label>
+            <input type="text" id="stuFineReasonInput" placeholder="Reason for fine" />
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('studentModal')">Cancel</button>
+          <button type="submit" class="btn btn-green">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GATE GUARD DESK MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="gateGuardModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:650px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" style="color:#fcd34d;">🚧 Gate Guard Desk — Live Gate Control</h3>
+          <p class="card-sub">Open the gate for urgent leave passes. Updates Student &amp; HOD/Faculty live.</p>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('gateGuardModal')">✕</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="guardModalNameInput">Duty Guard Name</label>
+          <input type="text" id="guardModalNameInput" value="Ramesh Guard (Main Gate)" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="guardModalGateSelect">Gate Checkpoint</label>
+          <select id="guardModalGateSelect">
+            <option value="Main Gate">Main Gate</option>
+            <option value="North Campus Gate">North Campus Gate</option>
+            <option value="Hostel & Academic Gate">Hostel &amp; Academic Gate</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="guardModalPassList"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FEE PAYMENT MODAL                                                     -->
+  <!-- ===================================================================== -->
+  <div id="feePayModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 class="modal-title">Record Fee Payment</h3>
+        <button type="button" class="close-btn" onclick="closeModal('feePayModal')">✕</button>
+      </div>
+      <form onsubmit="handleFeePayment(event)">
+        <input type="hidden" id="payStudentId" />
+        <p id="payStudentSummary" class="card-sub" style="margin-bottom:14px;"></p>
+        <div class="form-group">
+          <label for="payAmountInput">Payment Amount (₹) *</label>
+          <input type="number" id="payAmountInput" min="1" placeholder="Enter amount" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('feePayModal')">Cancel</button>
+          <button type="submit" class="btn btn-green">Confirm Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FINE MODAL                                                            -->
+  <!-- ===================================================================== -->
+  <div id="fineModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 class="modal-title">Manage Student Fine</h3>
+        <button type="button" class="close-btn" onclick="closeModal('fineModal')">✕</button>
+      </div>
+      <form onsubmit="handleFineUpdate(event)">
+        <input type="hidden" id="fineStudentId" />
+        <p id="fineStudentSummary" class="card-sub" style="margin-bottom:14px;"></p>
+        <div class="form-group">
+          <label for="fineAddAmountInput">Add Fine Amount (₹)</label>
+          <input type="number" id="fineAddAmountInput" min="0" placeholder="e.g. 100" />
+        </div>
+        <div class="form-group">
+          <label for="fineReasonInput">Fine Reason *</label>
+          <input type="text" id="fineReasonInput" placeholder="Enter reason for fine" />
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-rose" onclick="clearStudentFine()">Clear Fine</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-ghost" onclick="closeModal('fineModal')">Cancel</button>
+            <button type="submit" class="btn btn-blue">Save Fine</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STUDENT CHANGE MY PIN MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="changeStudentPinModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 class="modal-title">Change My PIN</h3>
+        <button type="button" class="close-btn" onclick="closeModal('changeStudentPinModal')">✕</button>
+      </div>
+      <form onsubmit="handleStudentSelfPinChange(event)">
+        <div class="form-group">
+          <label for="currentStudentPinInput">Current PIN *</label>
+          <input type="password" id="currentStudentPinInput" placeholder="Enter current PIN" />
+        </div>
+        <div class="form-group">
+          <label for="newStudentPinInput">New PIN (min 4 characters) *</label>
+          <input type="password" id="newStudentPinInput" placeholder="Enter new PIN" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('changeStudentPinModal')">Cancel</button>
+          <button type="submit" class="btn btn-green">Update PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BACKUP & CLOUD SYNC MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div id="backupModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">⚙ Backup &amp; Cloud Sync</h3>
+        <button type="button" class="close-btn" onclick="closeModal('backupModal')">✕</button>
+      </div>
+
+      <div class="banner banner-amber">
+        <strong>Storage &amp; Cloud Sync:</strong> Primary local storage is <code style="color:#fff;">attendease_vcm_clean_v4</code>. Optional Firebase Realtime Database URL syncs <code style="color:#fff;">&lt;dbUrl&gt;/attendease_vcm_clean_v4.json</code> across devices via GET/PUT.
+      </div>
+
+      <div class="form-group">
+        <label for="modalCloudUrlInput">Firebase Realtime Database Root URL (Optional)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="url" id="modalCloudUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" style="flex:1;min-width:220px;" />
+          <button type="button" class="btn btn-blue btn-sm" onclick="saveCloudUrlFromModal()">Save &amp; Sync Now</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="clearCloudUrlConfig()">Clear</button>
+        </div>
+        <div id="cloudSyncStatusDetail" class="item-meta" style="margin-top:6px;"></div>
+      </div>
+
+      <div id="staffSetupControls" style="padding-top:12px;border-top:1px solid var(--border);">
+        <div class="form-group">
+          <label for="collegeNameInput">College / Institute Name</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="collegeNameInput" />
+            <button type="button" class="btn btn-blue" onclick="updateCollegeName()">Update</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Change Staff Security PIN</label>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <select id="staffPinUserSelect"></select>
+            <input type="password" id="newStaffPinInput" placeholder="New PIN (min 4 chars)" />
+          </div>
+          <button type="button" class="btn btn-blue btn-sm" onclick="updateStaffPin()">Save Staff PIN</button>
+        </div>
+
+        <div class="form-group">
+          <label>JSON Backup &amp; Restore</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-green btn-sm" onclick="downloadJsonBackup()">Download JSON Backup</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              Restore JSON Backup
+              <input type="file" id="restoreJsonInput" accept="application/json" style="display:none;" onchange="restoreJsonBackup(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Fresh Start / Sample Data</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-rose btn-sm" onclick="confirmClearDemoData()">Clear Demo Data</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="confirmLoadSampleData()">Load Sample Data</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="studentSetupNotice" class="hidden" style="padding-top:12px;border-top:1px solid var(--border);">
+        <p class="card-sub">Student accounts are read-only for academic and fee records. Use <strong>Change My PIN</strong> in the header to update your login PIN.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIRMATION MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="confirmModalTitle">Confirm Action</h3>
+        <button type="button" class="close-btn" onclick="closeConfirmModal(false)">✕</button>
+      </div>
+      <p id="confirmModalMessage" style="font-size:13.5px;color:#cbd5e1;margin-bottom:18px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn btn-ghost" onclick="closeConfirmModal(false)">Cancel</button>
+        <button type="button" id="confirmProceedBtn" class="btn btn-rose" onclick="closeConfirmModal(true)">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast hidden"></div>
+
+  <script>
+    /* =====================================================================
+     * CONSTANTS, CLOUD SYNC & STATE MANAGEMENT
+     * Primary local store & fallback: localStorage key "attendease_vcm_clean_v4"
+     * Optional Firebase RTDB endpoint: <dbUrl>/attendease_vcm_clean_v4.json
+     * ===================================================================== */
+    const STORAGE_KEY = "attendease_vcm_clean_v4";
+    const CLOUD_URL_KEY = "attendease_vcm_cloud_url_v4";
+    const SESSION_TIMEOUT_MS = 15 * 60 * 1000;
+    const MAX_FAILED_ATTEMPTS = 5;
+    const COOLDOWN_MS = 15 * 1000;
+    const POLL_INTERVAL_MS = 7000;
+
+    let appState = null;
+    let sessionState = null;
+    let loginMode = "student";
+    let activeTab = "overview";
+    let draftAttendance = {};
+    let failedAttempts = 0;
+    let cooldownUntil = 0;
+    let inactivityTimer = null;
+    let confirmCallback = null;
+    let cloudPollTimer = null;
+    let cloudSyncing = false;
+    let lastCloudStatusText = "Local Only";
+
+    function createDefaultData() {
+      return {
+        collegeName: "Vision College of Management",
+        updatedAt: Date.now(),
+        classes: [
+          { name: "BCA 1st Year", sections: ["A", "B"] },
+          { name: "BCA 2nd Year", sections: ["A", "B"] },
+          { name: "BCA 3rd Year", sections: ["A", "B"] },
+          { name: "MCA 1st Year", sections: ["A"] }
+        ],
+        staffUsers: [
+          { username: "aditya", name: "Prof. Aditya Pal", role: "HOD / Faculty", pin: "1111" },
+          { username: "admin", name: "Admin Office", role: "Admin", pin: "2222" },
+          { username: "guard", name: "Ramesh Guard", role: "Gate Guard", pin: "3333" }
+        ],
+        students: [
+          {
+            id: "stu-1",
+            name: "Aarav Singh",
+            rollNo: "BCA1-01",
+            className: "BCA 1st Year",
+            section: "A",
+            pin: "1001",
+            presentCount: 28,
+            lateCount: 0,
+            absentCount: 4,
+            totalFee: 45000,
+            paidFee: 45000,
+            fine: 0,
+            fineReason: ""
+          },
+          {
+            id: "stu-2",
+            name: "Priya Verma",
+            rollNo: "BCA1-02",
+            className: "BCA 1st Year",
+            section: "A",
+            pin: "1002",
+            presentCount: 18,
+            lateCount: 0,
+            absentCount: 14,
+            totalFee: 45000,
+            paidFee: 30000,
+            fine: 200,
+            fineReason: "Late fee installment"
+          }
+        ],
+        urgentLeaves: [
+          {
+            id: "urg-1",
+            passId: "GP-3104",
+            studentId: "stu-2",
+            studentName: "Priya Verma",
+            rollNo: "BCA1-02",
+            className: "BCA 1st Year",
+            section: "A",
+            reason: "Urgent Call from Home",
+            duration: "Today Only / Immediate Exit",
+            leaveDate: "2026-12-14",
+            note: "Urgent call from home regarding family work; requesting immediate gate clearance.",
+            createdAt: "14 Dec · 09:45 PM",
+            hodStatus: "Pending HOD",
+            acknowledgedBy: "",
+            acknowledgedAt: "",
+            gateStatus: "Awaiting Gate Guard",
+            guardName: "",
+            gateName: "",
+            gateOpenedAt: ""
+          }
+        ],
+        attendanceSessions: [
+          {
+            id: "sess-1",
+            date: "2026-12-12",
+            className: "BCA 1st Year",
+            section: "A",
+            subject: "Mathematics",
+            entries: [
+              { studentId: "stu-1", status: "P" },
+              { studentId: "stu-2", status: "A" }
+            ]
+          }
+        ],
+        subjects: [
+          { id: "sub-1", className: "BCA 1st Year", section: "A", name: "Mathematics", faculty: "Prof. Aditya Pal" },
+          { id: "sub-2", className: "BCA 1st Year", section: "A", name: "Programming Fundamentals", faculty: "Prof. Aditya Pal" }
+        ],
+        teachingLogs: [
+          {
+            id: "log-1",
+            date: "2026-12-12",
+            className: "BCA 1st Year",
+            section: "A",
+            subject: "Mathematics",
+            topic: "Matrices, Determinants, Rank of a Matrix & Linear Equations",
+            homework: "Complete Exercise 2.2 problems 1 to 10",
+            faculty: "Prof. Aditya Pal"
+          }
+        ],
+        mockTests: [
+          {
+            id: "mt-1",
+            studentId: "stu-1",
+            title: "Matrices & Linear Algebra Assessment",
+            score: 44,
+            maxScore: 50,
+            date: "2026-12-12"
+          }
+        ]
+      };
+    }
+
+    function normalizeSection(sec) {
+      const cleaned = String(sec || "A").trim().replace(/^sec(tion)?\s*/i, "").toUpperCase();
+      return cleaned || "A";
+    }
+
+    function ensureClassExists(className, section = "A") {
+      const cleanClass = String(className || "").trim();
+      const cleanSec = normalizeSection(section);
+      if (!cleanClass) return;
+      let existing = appState.classes.find((c) => c.name.toLowerCase() === cleanClass.toLowerCase());
+      if (!existing) {
+        appState.classes.push({ name: cleanClass, sections: [cleanSec] });
+      } else if (!existing.sections.includes(cleanSec)) {
+        existing.sections.push(cleanSec);
+        existing.sections.sort();
+      }
+    }
+
+    function sanitizeState(rawObj) {
+      const defaults = createDefaultData();
+      const parsed = rawObj && typeof rawObj === "object" ? rawObj : {};
+      const state = {
+        ...defaults,
+        ...parsed,
+        collegeName: String(parsed.collegeName || defaults.collegeName),
+        updatedAt: Number(parsed.updatedAt || Date.now()),
+        classes: Array.isArray(parsed.classes) && parsed.classes.length > 0 ? parsed.classes : defaults.classes,
+        staffUsers: Array.isArray(parsed.staffUsers) && parsed.staffUsers.length > 0 ? parsed.staffUsers : defaults.staffUsers,
+        students: Array.isArray(parsed.students) ? parsed.students : [],
+        urgentLeaves: Array.isArray(parsed.urgentLeaves) ? parsed.urgentLeaves : [],
+        attendanceSessions: Array.isArray(parsed.attendanceSessions) ? parsed.attendanceSessions : [],
+        subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
+        teachingLogs: Array.isArray(parsed.teachingLogs) ? parsed.teachingLogs : [],
+        mockTests: Array.isArray(parsed.mockTests) ? parsed.mockTests : []
+      };
+      if (!state.staffUsers.some((u) => u.username.toLowerCase() === "guard")) {
+        state.staffUsers.push({ username: "guard", name: "Ramesh Guard", role: "Gate Guard", pin: "3333" });
+      }
+      state.students.forEach((s) => {
+        s.section = normalizeSection(s.section);
+        s.presentCount = Number(s.presentCount || 0);
+        s.lateCount = Number(s.lateCount || 0);
+        s.absentCount = Number(s.absentCount || 0);
+        s.totalFee = Number(s.totalFee || 0);
+        s.paidFee = Number(s.paidFee || 0);
+        s.fine = Number(s.fine || 0);
+      });
+      return state;
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const fresh = createDefaultData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        return sanitizeState(JSON.parse(raw));
+      } catch (err) {
+        return createDefaultData();
+      }
+    }
+
+    function getCloudDbUrl() {
+      try {
+        const saved = localStorage.getItem(CLOUD_URL_KEY) || "";
+        return saved.trim().replace(/\/+$/, "");
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function buildCloudEndpoint(dbUrl) {
+      const clean = String(dbUrl || "").trim().replace(/\/+$/, "");
+      if (!clean) return "";
+      return `${clean}/${STORAGE_KEY}.json`;
+    }
+
+    function updateCloudBadgeUi() {
+      const badge = document.getElementById("headerCloudBadge");
+      const detail = document.getElementById("cloudSyncStatusDetail");
+      const dbUrl = getCloudDbUrl();
+
+      if (badge) {
+        if (!dbUrl) {
+          badge.textContent = "Cloud: Local Only";
+          badge.className = "badge badge-amber";
+        } else if (cloudSyncing) {
+          badge.textContent = "Cloud: Syncing...";
+          badge.className = "badge badge-blue";
+        } else {
+          badge.textContent = `Cloud: ${lastCloudStatusText}`;
+          badge.className = "badge badge-green";
+        }
+      }
+
+      if (detail) {
+        detail.textContent = dbUrl
+          ? `Endpoint: ${buildCloudEndpoint(dbUrl)} · Status: ${lastCloudStatusText}`
+          : "No Cloud URL configured. Using localStorage (attendease_vcm_clean_v4).";
+      }
+    }
+
+    async function pushStateToCloud(stateObj) {
+      const endpoint = buildCloudEndpoint(getCloudDbUrl());
+      if (!endpoint || !navigator.onLine) return false;
+      try {
+        cloudSyncing = true;
+        updateCloudBadgeUi();
+        const res = await fetch(endpoint, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(stateObj)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        lastCloudStatusText = "Synced";
+        return true;
+      } catch (err) {
+        lastCloudStatusText = "Offline / Retry";
+        return false;
+      } finally {
+        cloudSyncing = false;
+        updateCloudBadgeUi();
+      }
+    }
+
+    async function pullStateFromCloud(silent = true) {
+      const endpoint = buildCloudEndpoint(getCloudDbUrl());
+      if (!endpoint || !navigator.onLine) return false;
+      try {
+        cloudSyncing = true;
+        updateCloudBadgeUi();
+        const res = await fetch(endpoint, { method: "GET", cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const remoteData = await res.json();
+        if (remoteData && typeof remoteData === "object") {
+          const remoteState = sanitizeState(remoteData);
+          if (remoteState.updatedAt > Number(appState?.updatedAt || 0)) {
+            appState = remoteState;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            if (sessionState) {
+              syncHeaderAndPermissions();
+              rerenderActiveView();
+            } else {
+              document.getElementById("loginCollegeName").textContent = appState.collegeName;
+            }
+          } else if (!remoteData.updatedAt && Array.isArray(remoteData.students)) {
+            appState = remoteState;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          }
+          lastCloudStatusText = "Live";
+          return true;
+        } else {
+          // Initialize cloud node if null
+          await pushStateToCloud(appState);
+          lastCloudStatusText = "Synced";
+          return true;
+        }
+      } catch (err) {
+        lastCloudStatusText = "Offline / Fallback";
+        if (!silent) showToast("Offline or unreachable Cloud URL — using local data.");
+        return false;
+      } finally {
+        cloudSyncing = false;
+        updateCloudBadgeUi();
+      }
+    }
+
+    function saveAppState(nextState = appState) {
+      nextState.updatedAt = Date.now();
+      appState = sanitizeState(nextState);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+      pushStateToCloud(appState);
+    }
+
+    function toggleLoginCloudConfig() {
+      const panel = document.getElementById("loginCloudPanel");
+      const input = document.getElementById("loginCloudUrlInput");
+      input.value = getCloudDbUrl();
+      panel.classList.toggle("hidden");
+    }
+
+    async function saveCloudUrlFromLogin() {
+      const raw = document.getElementById("loginCloudUrlInput").value.trim().replace(/\/+$/, "");
+      if (!raw) {
+        showToast("Please enter a valid Firebase Realtime Database URL.");
+        return;
+      }
+      localStorage.setItem(CLOUD_URL_KEY, raw);
+      showToast("Cloud URL saved. Syncing...");
+      const ok = await pullStateFromCloud(false);
+      if (ok) await pushStateToCloud(appState);
+      showToast(ok ? "Connected & synced with Cloud Database." : "Saved URL (will sync when online).");
+    }
+
+    async function saveCloudUrlFromModal() {
+      const raw = document.getElementById("modalCloudUrlInput").value.trim().replace(/\/+$/, "");
+      if (!raw) {
+        showToast("Please enter a valid Firebase Realtime Database URL.");
+        return;
+      }
+      localStorage.setItem(CLOUD_URL_KEY, raw);
+      await pullStateFromCloud(false);
+      await pushStateToCloud(appState);
+      updateCloudBadgeUi();
+      showToast("Cloud sync updated.");
+    }
+
+    function clearCloudUrlConfig() {
+      localStorage.removeItem(CLOUD_URL_KEY);
+      lastCloudStatusText = "Local Only";
+      const loginInp = document.getElementById("loginCloudUrlInput");
+      const modalInp = document.getElementById("modalCloudUrlInput");
+      if (loginInp) loginInp.value = "";
+      if (modalInp) modalInp.value = "";
+      updateCloudBadgeUi();
+      showToast("Cloud URL cleared. Using local storage.");
+    }
+
+    async function syncNowManual() {
+      appState = loadLocalState();
+      if (getCloudDbUrl()) {
+        await pullStateFromCloud(true);
+        await pushStateToCloud(appState);
+      }
+      if (sessionState) {
+        syncHeaderAndPermissions();
+        rerenderActiveView();
+      }
+      showToast("Synced latest records.");
+    }
+
+    function rerenderActiveView() {
+      if (activeTab === "overview") renderOverview();
+      else if (activeTab === "fees") renderFeesAndFines();
+      else if (activeTab === "subjects") renderSubjectsAndLogs();
+      else if (activeTab === "tests") renderMockTests();
+
+      if (!document.getElementById("gateGuardModal").classList.contains("hidden")) {
+        renderGuardModalPasses();
+      }
+    }
+
+    function startCloudPolling() {
+      clearInterval(cloudPollTimer);
+      cloudPollTimer = setInterval(() => {
+        if (getCloudDbUrl() && navigator.onLine && !cloudSyncing) {
+          pullStateFromCloud(true);
+        }
+      }, POLL_INTERVAL_MS);
+    }
+
+    /* =====================================================================
+     * UI HELPERS & MODALS
+     * ===================================================================== */
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatShortNow() {
+      return new Date().toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add("hidden"), 2900);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function openConfirmModal(title, message, onProceed, proceedLabel = "Confirm") {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMessage").textContent = message;
+      document.getElementById("confirmProceedBtn").textContent = proceedLabel;
+      confirmCallback = onProceed;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal(accepted) {
+      document.getElementById("confirmModal").classList.add("hidden");
+      const fn = confirmCallback;
+      confirmCallback = null;
+      if (accepted && typeof fn === "function") fn();
+    }
+
+    function togglePasswordVisibility(inputId) {
+      const el = document.getElementById(inputId);
+      el.type = el.type === "password" ? "text" : "password";
+    }
+
+    /* =====================================================================
+     * LOGIN, SECURITY COOLDOWN & 15-MIN AUTO LOGOUT
+     * ===================================================================== */
+    function switchLoginMode(mode) {
+      loginMode = mode;
+      const stuBtn = document.getElementById("modeStudentBtn");
+      const staffBtn = document.getElementById("modeStaffBtn");
+      const stuFields = document.getElementById("studentFields");
+      const staffFields = document.getElementById("staffFields");
+      const infoBox = document.getElementById("loginInfoBox");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+      document.getElementById("loginErrorBox").classList.add("hidden");
+
+      if (mode === "student") {
+        stuBtn.className = "mode-btn active-student";
+        staffBtn.className = "mode-btn";
+        stuFields.classList.remove("hidden");
+        staffFields.classList.add("hidden");
+        infoBox.className = "banner banner-green";
+        infoBox.textContent = "Student Portal: View attendance, classes & fees, change PIN, send urgent leave alerts to HOD, and track live Gate Pass & Gate Guard exit status.";
+        submitBtn.className = "btn btn-green btn-full";
+        submitBtn.textContent = "View My Student Portal →";
+      } else {
+        staffBtn.className = "mode-btn active-staff";
+        stuBtn.className = "mode-btn";
+        staffFields.classList.remove("hidden");
+        stuFields.classList.add("hidden");
+        infoBox.className = "banner banner-blue";
+        infoBox.textContent = "Faculty / HOD / Admin / Gate Guard access: Manage classes & sections, add/edit students, mark attendance, approve urgent leaves, or open Gate Guard desk.";
+        submitBtn.className = "btn btn-blue btn-full";
+        submitBtn.textContent = "Sign In to Faculty / Admin →";
+      }
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById("loginErrorBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      appState = loadLocalState();
+      const now = Date.now();
+      if (now < cooldownUntil) {
+        const sec = Math.ceil((cooldownUntil - now) / 1000);
+        showLoginError(`Too many failed attempts. Please wait ${sec} second(s) and try again.`);
+        return;
+      }
+
+      if (loginMode === "student") {
+        const roll = document.getElementById("studentRollInput").value.trim().toUpperCase();
+        const pin = document.getElementById("studentPinInput").value.trim();
+        if (!roll || !pin) {
+          showLoginError("Please enter both Roll Number and 4-digit Student PIN.");
+          return;
+        }
+        const stu = appState.students.find((s) => s.rollNo.trim().toUpperCase() === roll && s.pin === pin);
+        if (!stu) {
+          recordFailedAttempt();
+          return;
+        }
+        failedAttempts = 0;
+        sessionState = { type: "student", studentId: stu.id };
+      } else {
+        const username = document.getElementById("staffUsername").value.trim().toLowerCase();
+        const pin = document.getElementById("staffPin").value.trim();
+        if (!username || !pin) {
+          showLoginError("Please enter both ID / Username and Security PIN.");
+          return;
+        }
+        const staff = appState.staffUsers.find((u) => u.username.toLowerCase() === username && u.pin === pin);
+        if (!staff) {
+          recordFailedAttempt();
+          return;
+        }
+        failedAttempts = 0;
+        sessionState = { type: "staff", username: staff.username, name: staff.name, role: staff.role };
+      }
+
+      document.getElementById("loginErrorBox").classList.add("hidden");
+      document.getElementById("studentPinInput").value = "";
+      document.getElementById("staffPin").value = "";
+      enterPortal();
+    }
+
+    function recordFailedAttempt() {
+      failedAttempts += 1;
+      if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
+        cooldownUntil = Date.now() + COOLDOWN_MS;
+        failedAttempts = 0;
+        showLoginError("5 failed attempts reached. Login locked for 15 seconds.");
+      } else {
+        showLoginError(`Invalid credentials. ${MAX_FAILED_ATTEMPTS - failedAttempts} attempt(s) remaining.`);
+      }
+    }
+
+    function enterPortal() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("portalView").classList.remove("hidden");
+      activeTab = "overview";
+      resetDraftAttendance();
+      syncHeaderAndPermissions();
+      switchTab("overview");
+      startInactivityTimer();
+      if (getCloudDbUrl()) pullStateFromCloud(true);
+    }
+
+    function logoutUser(reasonMsg = "") {
+      clearTimeout(inactivityTimer);
+      sessionState = null;
+      draftAttendance = {};
+      ["classManagerModal", "studentModal", "gateGuardModal", "feePayModal", "fineModal", "changeStudentPinModal", "backupModal", "confirmModal"].forEach(closeModal);
+      document.getElementById("portalView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      switchLoginMode("student");
+      if (reasonMsg) showLoginError(reasonMsg);
+    }
+
+    function startInactivityTimer() {
+      clearTimeout(inactivityTimer);
+      const reset = () => {
+        if (!sessionState) return;
+        clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(() => {
+          logoutUser("Session automatically logged out after 15 minutes of inactivity.");
+        }, SESSION_TIMEOUT_MS);
+      };
+      ["click", "keydown", "touchstart", "scroll"].forEach((ev) => window.addEventListener(ev, reset, { passive: true }));
+      reset();
+    }
+
+    function getCurrentStudent() {
+      if (!sessionState || sessionState.type !== "student") return null;
+      return appState.students.find((s) => s.id === sessionState.studentId) || null;
+    }
+
+    function isGateGuardSession() {
+      return Boolean(sessionState && sessionState.type === "staff" && (sessionState.role === "Gate Guard" || sessionState.username === "guard"));
+    }
+
+    /* =====================================================================
+     * HEADER, PERMISSIONS & CLASS/SECTION DROPDOWNS
+     * ===================================================================== */
+    function syncHeaderAndPermissions() {
+      const isStaff = Boolean(sessionState && sessionState.type === "staff");
+      const isGuard = isGateGuardSession();
+      const student = getCurrentStudent();
+
+      document.getElementById("loginCollegeName").textContent = appState.collegeName;
+      document.getElementById("headerCollegeName").textContent = appState.collegeName;
+
+      const roleBadge = document.getElementById("headerRoleBadge");
+      const urgentBadge = document.getElementById("headerUrgentBadge");
+      const metaEl = document.getElementById("headerUserMeta");
+      const avatarEl = document.getElementById("headerAvatar");
+
+      if (isStaff) {
+        const pendingHod = appState.urgentLeaves.filter((u) => u.hodStatus !== "Approved & Informed by HOD").length;
+        const gateOpened = appState.urgentLeaves.filter((u) => u.gateStatus === "Gate Opened — Exited").length;
+        roleBadge.textContent = sessionState.role;
+        roleBadge.className = isGuard ? "badge badge-amber" : "badge badge-blue";
+        urgentBadge.textContent = `🚨 Pending HOD: ${pendingHod} · Gate Opened: ${gateOpened}`;
+        urgentBadge.className = pendingHod > 0 ? "badge badge-rose" : "badge badge-green";
+        urgentBadge.classList.remove("hidden");
+
+        metaEl.textContent = `${sessionState.name} · ${sessionState.username}`;
+        avatarEl.textContent = (sessionState.name || "S").charAt(0).toUpperCase();
+        avatarEl.style.background = isGuard ? "var(--amber)" : "var(--blue)";
+
+        document.getElementById("manageClassesHeaderBtn").classList.remove("hidden");
+        document.getElementById("addStudentHeaderBtn").classList.remove("hidden");
+        document.getElementById("guardDeskHeaderBtn").classList.remove("hidden");
+        document.getElementById("changePinBtn").classList.add("hidden");
+
+        document.getElementById("studentUrgentSection").classList.add("hidden");
+        document.getElementById("guardPrimarySection").classList.toggle("hidden", !isGuard);
+        document.getElementById("staffUrgentTrackerSection").classList.toggle("hidden", isGuard);
+        document.getElementById("staffAttendanceSection").classList.remove("hidden");
+        document.getElementById("staffRosterSection").classList.remove("hidden");
+        document.getElementById("staffSessionsSection").classList.remove("hidden");
+        document.getElementById("studentAcademicSummary").classList.add("hidden");
+        document.getElementById("feesActionBar").classList.remove("hidden");
+        document.getElementById("addSubjectForm").classList.remove("hidden");
+        document.getElementById("addTeachingLogForm").classList.remove("hidden");
+        document.getElementById("addMockTestCard").classList.remove("hidden");
+        document.getElementById("staffSetupControls").classList.remove("hidden");
+        document.getElementById("studentSetupNotice").classList.add("hidden");
+
+        if (isGuard) {
+          document.getElementById("guardInlineNameInput").value = `${sessionState.name} (Main Gate)`;
+          document.getElementById("guardModalNameInput").value = `${sessionState.name} (Main Gate)`;
+        }
+      } else if (student) {
+        roleBadge.textContent = "Read-Only";
+        roleBadge.className = "badge badge-green";
+        urgentBadge.classList.add("hidden");
+
+        metaEl.textContent = `${student.name} · ${student.rollNo} (${student.className} · Sec ${student.section || "A"})`;
+        avatarEl.textContent = (student.name || "S").charAt(0).toUpperCase();
+        avatarEl.style.background = "var(--green)";
+
+        document.getElementById("manageClassesHeaderBtn").classList.add("hidden");
+        document.getElementById("addStudentHeaderBtn").classList.add("hidden");
+        document.getElementById("guardDeskHeaderBtn").classList.add("hidden");
+        document.getElementById("changePinBtn").classList.remove("hidden");
+
+        document.getElementById("studentUrgentSection").classList.remove("hidden");
+        document.getElementById("guardPrimarySection").classList.add("hidden");
+        document.getElementById("staffUrgentTrackerSection").classList.add("hidden");
+        document.getElementById("staffAttendanceSection").classList.add("hidden");
+        document.getElementById("staffRosterSection").classList.add("hidden");
+        document.getElementById("staffSessionsSection").classList.add("hidden");
+        document.getElementById("studentAcademicSummary").classList.remove("hidden");
+        document.getElementById("feesActionBar").classList.add("hidden");
+        document.getElementById("addSubjectForm").classList.add("hidden");
+        document.getElementById("addTeachingLogForm").classList.add("hidden");
+        document.getElementById("addMockTestCard").classList.add("hidden");
+        document.getElementById("staffSetupControls").classList.add("hidden");
+        document.getElementById("studentSetupNotice").classList.remove("hidden");
+      }
+
+      updateCloudBadgeUi();
+      populateAllClassAndSectionSelects();
+    }
+
+    function getAllConfiguredClasses() {
+      const map = new Map();
+      (appState.classes || []).forEach((c) => {
+        const name = String(c.name || "").trim();
+        if (!name) return;
+        const secs = Array.isArray(c.sections) && c.sections.length > 0 ? c.sections.map(normalizeSection) : ["A"];
+        map.set(name, Array.from(new Set(secs)).sort());
+      });
+      (appState.students || []).forEach((s) => {
+        if (!s.className) return;
+        const existing = map.get(s.className) || [];
+        const sec = normalizeSection(s.section);
+        if (!existing.includes(sec)) existing.push(sec);
+        map.set(s.className, existing.sort());
+      });
+      if (map.size === 0) {
+        map.set("BCA 1st Year", ["A", "B"]);
+      }
+      return Array.from(map.entries()).map(([name, sections]) => ({ name, sections }));
+    }
+
+    function populateAllClassAndSectionSelects() {
+      const classObjs = getAllConfiguredClasses();
+      const classNames = classObjs.map((c) => c.name);
+
+      // Attendance Class Filter
+      const attClassEl = document.getElementById("attClassFilter");
+      const prevAttClass = attClassEl.value || "ALL";
+      attClassEl.innerHTML = `<option value="ALL">All Classes</option>` +
+        classNames.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      attClassEl.value = classNames.includes(prevAttClass) ? prevAttClass : "ALL";
+      syncAttendanceSectionFilter();
+
+      // Fees Class & Section Filters
+      const feesClassEl = document.getElementById("feesClassFilter");
+      if (feesClassEl) {
+        const prevFeesClass = feesClassEl.value || "ALL";
+        feesClassEl.innerHTML = `<option value="ALL">All Classes</option>` +
+          classNames.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+        feesClassEl.value = classNames.includes(prevFeesClass) ? prevFeesClass : "ALL";
+        syncFeesSectionFilter();
+      }
+
+      // Subject & Teaching Log Class/Section Selects
+      [
+        ["subjClassSelect", "subjSectionSelect"],
+        ["logClassSelect", "logSectionSelect"]
+      ].forEach(([cId, sId]) => {
+        const cSel = document.getElementById(cId);
+        const prevC = cSel.value;
+        cSel.innerHTML = classNames.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+        if (prevC && classNames.includes(prevC)) cSel.value = prevC;
+        syncSectionDropdown(cId, sId, true);
+      });
+
+      // Student Modal Class/Section Selects
+      const stuClassSel = document.getElementById("stuClassSelect");
+      if (stuClassSel) {
+        const prevStuC = stuClassSel.value;
+        stuClassSel.innerHTML = classNames.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+        if (prevStuC && classNames.includes(prevStuC)) stuClassSel.value = prevStuC;
+        syncSectionDropdown("stuClassSelect", "stuSectionSelect", false);
+      }
+
+      // Mock Test Student Select
+      const testStuSel = document.getElementById("testStudentSelect");
+      testStuSel.innerHTML = appState.students
+        .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.rollNo)} · ${escapeHtml(s.className)} Sec ${escapeHtml(s.section || "A")})</option>`)
+        .join("");
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (!document.getElementById("attSessionDate").value) document.getElementById("attSessionDate").value = todayStr;
+      if (!document.getElementById("urgentDateInput").value) document.getElementById("urgentDateInput").value = todayStr;
+    }
+
+    function syncSectionDropdown(classSelectId, sectionSelectId, includeAllSectionsOption = false) {
+      const classSel = document.getElementById(classSelectId);
+      const secSel = document.getElementById(sectionSelectId);
+      if (!classSel || !secSel) return;
+
+      const selectedClass = classSel.value;
+      const classObjs = getAllConfiguredClasses();
+      const found = classObjs.find((c) => c.name === selectedClass);
+      const sections = found ? found.sections : ["A", "B"];
+      const prevSec = secSel.value;
+
+      let optionsHtml = "";
+      if (includeAllSectionsOption) {
+        optionsHtml += `<option value="ALL">All Sections</option>`;
+      }
+      optionsHtml += sections
+        .map((sec) => `<option value="${escapeHtml(sec)}">Section ${escapeHtml(sec)}</option>`)
+        .join("");
+
+      secSel.innerHTML = optionsHtml;
+      if (prevSec && (sections.includes(prevSec) || (includeAllSectionsOption && prevSec === "ALL"))) {
+        secSel.value = prevSec;
+      }
+    }
+
+    function syncAttendanceSectionFilter() {
+      const selectedClass = document.getElementById("attClassFilter").value;
+      const secSel = document.getElementById("attSectionFilter");
+      const classObjs = getAllConfiguredClasses();
+
+      let sections = [];
+      if (selectedClass === "ALL") {
+        const allSecs = new Set();
+        classObjs.forEach((c) => c.sections.forEach((sec) => allSecs.add(sec)));
+        sections = Array.from(allSecs).sort();
+      } else {
+        const found = classObjs.find((c) => c.name === selectedClass);
+        sections = found ? found.sections : ["A"];
+      }
+
+      const prev = secSel.value || "ALL";
+      secSel.innerHTML = `<option value="ALL">All Sections</option>` +
+        sections.map((sec) => `<option value="${escapeHtml(sec)}">Sec ${escapeHtml(sec)}</option>`).join("");
+      secSel.value = prev === "ALL" || sections.includes(prev) ? prev : "ALL";
+    }
+
+    function syncFeesSectionFilter() {
+      const selectedClass = document.getElementById("feesClassFilter").value;
+      const secSel = document.getElementById("feesSectionFilter");
+      if (!secSel) return;
+      const classObjs = getAllConfiguredClasses();
+      let sections = [];
+      if (selectedClass === "ALL") {
+        const set = new Set();
+        classObjs.forEach((c) => c.sections.forEach((sec) => set.add(sec)));
+        sections = Array.from(set).sort();
+      } else {
+        const found = classObjs.find((c) => c.name === selectedClass);
+        sections = found ? found.sections : ["A"];
+      }
+      const prev = secSel.value || "ALL";
+      secSel.innerHTML = `<option value="ALL">All Sections</option>` +
+        sections.map((sec) => `<option value="${escapeHtml(sec)}">Sec ${escapeHtml(sec)}</option>`).join("");
+      secSel.value = prev === "ALL" || sections.includes(prev) ? prev : "ALL";
+    }
+
+    function handleAttClassFilterChange() {
+      syncAttendanceSectionFilter();
+      renderOverviewAttendanceAndRoster();
+    }
+
+    function handleFeesClassFilterChange() {
+      syncFeesSectionFilter();
+      renderFeesAndFines();
+    }
+
+    /* =====================================================================
+     * CLASS & SECTION MANAGER MODAL
+     * ===================================================================== */
+    function openClassManagerModal() {
+      document.getElementById("newClassNameInput").value = "";
+      document.getElementById("newSectionsInput").value = "A, B";
+      const datalist = document.getElementById("existingClassesDatalist");
+      datalist.innerHTML = getAllConfiguredClasses()
+        .map((c) => `<option value="${escapeHtml(c.name)}"></option>`)
+        .join("");
+      renderConfiguredClassesList();
+      document.getElementById("classManagerModal").classList.remove("hidden");
+    }
+
+    function handleAddClassOrSection(event) {
+      event.preventDefault();
+      const className = document.getElementById("newClassNameInput").value.trim();
+      const rawSecs = document.getElementById("newSectionsInput").value;
+      if (!className) {
+        showToast("Please enter a Class Name (e.g. BCA 2nd Year or MCA 1st Year).");
+        return;
+      }
+
+      const parsedSecs = rawSecs
+        .split(",")
+        .map((s) => normalizeSection(s))
+        .filter(Boolean);
+
+      if (parsedSecs.length === 0) {
+        showToast("Enter at least one Section (e.g. A, B).");
+        return;
+      }
+
+      parsedSecs.forEach((sec) => ensureClassExists(className, sec));
+      saveAppState();
+      populateAllClassAndSectionSelects();
+
+      const stuClassSel = document.getElementById("stuClassSelect");
+      if (stuClassSel) {
+        stuClassSel.value = className;
+        syncSectionDropdown("stuClassSelect", "stuSectionSelect", false);
+        const stuSecSel = document.getElementById("stuSectionSelect");
+        if (stuSecSel && parsedSecs[0]) stuSecSel.value = parsedSecs[0];
+      }
+
+      document.getElementById("newClassNameInput").value = "";
+      renderConfiguredClassesList();
+      showToast(`Saved ${className} with Section(s): ${parsedSecs.join(", ")}.`);
+    }
+
+    function removeSectionFromClass(className, sectionName) {
+      const target = appState.classes.find((c) => c.name === className);
+      if (!target) return;
+      if (target.sections.length <= 1) {
+        showToast("At least one section must remain in a class.");
+        return;
+      }
+      target.sections = target.sections.filter((s) => s !== sectionName);
+      saveAppState();
+      populateAllClassAndSectionSelects();
+      renderConfiguredClassesList();
+      showToast(`Removed Section ${sectionName} from ${className}.`);
+    }
+
+    function confirmDeleteClass(className) {
+      if (appState.classes.length <= 1) {
+        showToast("At least one class must remain configured.");
+        return;
+      }
+      openConfirmModal(
+        "Delete Class",
+        `Remove "${className}" from configured classes? Existing student records will keep their data.`,
+        () => {
+          appState.classes = appState.classes.filter((c) => c.name !== className);
+          saveAppState();
+          populateAllClassAndSectionSelects();
+          renderConfiguredClassesList();
+          showToast(`Removed class ${className}.`);
+        },
+        "Delete Class"
+      );
+    }
+
+    function renderConfiguredClassesList() {
+      const container = document.getElementById("configuredClassesList");
+      const classes = getAllConfiguredClasses();
+      container.innerHTML = classes
+        .map((c) => {
+          const count = appState.students.filter((s) => s.className === c.name).length;
+          return `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${escapeHtml(c.name)}</div>
+                  <div class="item-meta">${count} enrolled student(s)</div>
+                </div>
+                <button type="button" class="btn btn-rose btn-sm" onclick="confirmDeleteClass('${escapeHtml(c.name)}')">Delete</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+                ${c.sections
+                  .map(
+                    (sec) => `
+                    <span class="section-pill">
+                      Section ${escapeHtml(sec)}
+                      ${
+                        c.sections.length > 1
+                          ? `<button type="button" onclick="removeSectionFromClass('${escapeHtml(c.name)}', '${escapeHtml(sec)}')" style="background:transparent;border:none;color:#fda4af;cursor:pointer;font-weight:700;" title="Remove Section">×</button>`
+                          : ""
+                      }
+                    </span>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    /* =====================================================================
+     * TABS NAVIGATION
+     * ===================================================================== */
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ["overview", "fees", "subjects", "tests"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tabName);
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+
+      if (tabName === "overview") renderOverview();
+      else if (tabName === "fees") renderFeesAndFines();
+      else if (tabName === "subjects") renderSubjectsAndLogs();
+      else if (tabName === "tests") renderMockTests();
+    }
+
+    /* =====================================================================
+     * URGENT LEAVE -> HOD APPROVAL -> GATE GUARD EXIT PASS LOOP
+     * ===================================================================== */
+    function selectUrgentChip(reason) {
+      document.getElementById("urgentReasonInput").value = reason;
+      const catSel = document.getElementById("urgentCategorySelect");
+      if (catSel && Array.from(catSel.options).some((o) => o.value === reason)) {
+        catSel.value = reason;
+      }
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-chip") === reason);
+      });
+    }
+
+    function handleUrgentCategoryChange(val) {
+      selectUrgentChip(val);
+      if (val === "Other") {
+        const inp = document.getElementById("urgentReasonInput");
+        inp.value = "";
+        inp.focus();
+      }
+    }
+
+    function handleSendUrgentLeave(event) {
+      event.preventDefault();
+      const student = getCurrentStudent();
+      if (!student) return;
+
+      const reason = document.getElementById("urgentReasonInput").value.trim();
+      const duration = document.getElementById("urgentDurationSelect").value;
+      const leaveDate = document.getElementById("urgentDateInput").value || new Date().toISOString().slice(0, 10);
+      const note = document.getElementById("urgentNoteInput").value.trim();
+
+      if (!reason) {
+        showToast("Please select or enter an urgent leave reason.");
+        return;
+      }
+      if (!note) {
+        showToast("Please enter brief details for HOD & Gate Guard.");
+        return;
+      }
+
+      const passId = "GP-" + String(Math.floor(1000 + Math.random() * 9000));
+      appState.urgentLeaves.unshift({
+        id: "urg-" + Date.now(),
+        passId,
+        studentId: student.id,
+        studentName: student.name,
+        rollNo: student.rollNo,
+        className: student.className,
+        section: student.section || "A",
+        reason,
+        duration,
+        leaveDate,
+        note,
+        createdAt: formatShortNow(),
+        hodStatus: "Pending HOD",
+        acknowledgedBy: "",
+        acknowledgedAt: "",
+        gateStatus: "Awaiting Gate Guard",
+        guardName: "",
+        gateName: "",
+        gateOpenedAt: ""
+      });
+
+      document.getElementById("urgentNoteInput").value = "";
+      saveAppState();
+      renderStudentGatePasses(student.id);
+      showToast(`Urgent leave sent to HOD & Gate Pass ${passId} generated.`);
+    }
+
+    function approveUrgentLeaveByHod(alertId) {
+      if (!sessionState || sessionState.type !== "staff") return;
+      appState = loadLocalState();
+      const item = appState.urgentLeaves.find((u) => u.id === alertId);
+      if (!item) return;
+
+      item.hodStatus = "Approved & Informed by HOD";
+      item.acknowledgedBy = `${sessionState.name} (${sessionState.role})`;
+      item.acknowledgedAt = formatShortNow();
+      saveAppState();
+      syncHeaderAndPermissions();
+      renderStaffUrgentLiveTracker();
+      renderGuardInlinePasses();
+      if (!document.getElementById("gateGuardModal").classList.contains("hidden")) {
+        renderGuardModalPasses();
+      }
+      showToast(`✓ Approved & Mark Informed by ${sessionState.name} for ${item.studentName}.`);
+    }
+
+    function openGateGuardModal() {
+      if (!sessionState || sessionState.type !== "staff") return;
+      appState = loadLocalState();
+      renderGuardModalPasses();
+      document.getElementById("gateGuardModal").classList.remove("hidden");
+    }
+
+    function buildGuardCardHtml(u, source) {
+      const hodApproved = u.hodStatus === "Approved & Informed by HOD";
+      const gateOpened = u.gateStatus === "Gate Opened — Exited";
+      return `
+        <div class="item-box ${gateOpened ? "gate-opened-highlight" : ""}" style="margin-bottom:10px;">
+          <div class="item-top">
+            <div>
+              <div class="item-title">
+                Pass <span style="color:#fcd34d;font-family:monospace;">${escapeHtml(u.passId)}</span> · ${escapeHtml(u.studentName)}
+                <span class="item-meta">(${escapeHtml(u.rollNo)} · ${escapeHtml(u.className)} Sec ${escapeHtml(u.section || "A")})</span>
+              </div>
+              <div class="item-meta">
+                Reason: <strong style="color:#fda4af;">${escapeHtml(u.reason)}</strong> · ${escapeHtml(u.duration)} · Date: ${escapeHtml(u.leaveDate || "Today")}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge ${hodApproved ? "badge-blue" : "badge-amber"}">
+                ${hodApproved ? "Approved & Informed by HOD" : "Direct Gate Pass"}
+              </span>
+              <span class="badge ${gateOpened ? "badge-green" : "badge-rose"}">
+                ${gateOpened ? "Gate Opened — Exited" : "Awaiting Gate Open"}
+              </span>
+            </div>
+          </div>
+
+          <div style="font-size:13px;color:#e2e8f0;margin-bottom:8px;">Note: ${escapeHtml(u.note)}</div>
+
+          <div class="item-meta" style="margin-bottom:10px;">
+            <div>HOD Status: <strong style="color:${hodApproved ? "#93c5fd" : "#fcd34d"};">${hodApproved ? `Approved & Informed by ${escapeHtml(u.acknowledgedBy)} (${escapeHtml(u.acknowledgedAt)})` : "Pending HOD (Gate Pass Active)"}</strong></div>
+            ${gateOpened ? `<div style="color:#6ee7b7;font-weight:700;margin-top:3px;">🚪 Gate Opened — Exited: ${escapeHtml(u.guardName)} at ${escapeHtml(u.gateOpenedAt)}</div>` : ""}
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${
+              !hodApproved && !isGateGuardSession()
+                ? `<button type="button" class="btn btn-blue btn-sm" onclick="approveUrgentLeaveByHod('${u.id}')">✓ Approve &amp; Mark Informed</button>`
+                : ""
+            }
+            <button type="button" class="btn btn-green btn-sm" onclick="openGateAndLogExit('${u.id}', '${source}')">
+              ${gateOpened ? "✓ Gate Opened — Exited (Re-Stamp)" : "🚪 Open Gate & Log Exit"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGuardInlinePasses() {
+      const container = document.getElementById("guardInlinePassList");
+      const badge = document.getElementById("guardQueueBadge");
+      if (!container) return;
+
+      const awaiting = appState.urgentLeaves.filter((u) => u.gateStatus !== "Gate Opened — Exited").length;
+      badge.textContent = `${awaiting} Awaiting Gate Open · ${appState.urgentLeaves.length} Total`;
+
+      if (appState.urgentLeaves.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-title">No urgent gate passes in queue</p>
+            <p class="empty-sub">Incoming student urgent leave gate passes appear here.</p>
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = appState.urgentLeaves.map((u) => buildGuardCardHtml(u, "inline")).join("");
+    }
+
+    function renderGuardModalPasses() {
+      const container = document.getElementById("guardModalPassList");
+      if (appState.urgentLeaves.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-title">No urgent leave gate passes</p>
+            <p class="empty-sub">When a student submits an urgent leave, their Gate Pass appears here.</p>
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = appState.urgentLeaves.map((u) => buildGuardCardHtml(u, "modal")).join("");
+    }
+
+    function openGateAndLogExit(alertId, source = "modal") {
+      if (!sessionState || sessionState.type !== "staff") return;
+      appState = loadLocalState();
+      const item = appState.urgentLeaves.find((u) => u.id === alertId);
+      if (!item) return;
+
+      const nameInput = source === "inline"
+        ? document.getElementById("guardInlineNameInput")
+        : document.getElementById("guardModalNameInput");
+      const gateSelect = source === "inline"
+        ? document.getElementById("guardInlineGateSelect")
+        : document.getElementById("guardModalGateSelect");
+
+      const guardText = (nameInput?.value || "").trim() || `${sessionState.name} (${gateSelect?.value || "Main Gate"})`;
+      const gateLabel = gateSelect?.value || "Main Gate";
+
+      item.gateStatus = "Gate Opened — Exited";
+      item.guardName = guardText;
+      item.gateName = gateLabel;
+      item.gateOpenedAt = formatShortNow();
+
+      saveAppState();
+      syncHeaderAndPermissions();
+      renderStaffUrgentLiveTracker();
+      renderGuardInlinePasses();
+      renderGuardModalPasses();
+      showToast(`🚪 Gate Opened — Exited logged by ${guardText} for ${item.studentName}.`);
+    }
+
+    function confirmDeleteUrgentPass(alertId) {
+      openConfirmModal(
+        "Remove Urgent Leave Record",
+        "Remove this urgent leave & gate pass record?",
+        () => {
+          appState.urgentLeaves = appState.urgentLeaves.filter((u) => u.id !== alertId);
+          saveAppState();
+          syncHeaderAndPermissions();
+          renderStaffUrgentLiveTracker();
+          renderGuardInlinePasses();
+          renderGuardModalPasses();
+          showToast("Urgent leave record removed.");
+        },
+        "Remove"
+      );
+    }
+
+    function renderStudentGatePasses(studentId) {
+      const container = document.getElementById("studentGatePassList");
+      const mine = appState.urgentLeaves.filter((u) => u.studentId === studentId);
+
+      if (mine.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-title">No urgent leave alerts sent</p>
+            <p class="empty-sub">Submit the form above if you need urgent leave or gate exit pass.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;">` +
+        mine
+          .map((u) => {
+            const hodApproved = u.hodStatus === "Approved & Informed by HOD";
+            const gateOpened = u.gateStatus === "Gate Opened — Exited";
+            return `
+              <div class="item-box ${gateOpened ? "gate-opened-highlight" : ""}">
+                ${
+                  gateOpened
+                    ? `<div class="banner banner-green" style="margin-bottom:10px;font-weight:700;">
+                        ✅ Gate Opened — Exited (${escapeHtml(u.guardName)} · ${escapeHtml(u.gateOpenedAt)})
+                      </div>`
+                    : hodApproved
+                    ? `<div class="banner banner-blue" style="margin-bottom:10px;font-weight:700;">
+                        ✅ Approved &amp; Informed by HOD (${escapeHtml(u.acknowledgedBy)} · ${escapeHtml(u.acknowledgedAt)}) — Show Pass ${escapeHtml(u.passId)} at Gate
+                      </div>`
+                    : `<div class="banner banner-amber" style="margin-bottom:10px;font-weight:600;">
+                        ⏳ Step 1: Pending HOD Approval · Gate Pass ID: <strong>${escapeHtml(u.passId)}</strong>
+                      </div>`
+                }
+
+                <div class="item-top">
+                  <div>
+                    <div class="item-title">${escapeHtml(u.reason)} · <span class="item-meta">${escapeHtml(u.duration)} · Date: ${escapeHtml(u.leaveDate || "Today")}</span></div>
+                    <div class="item-meta">Pass ID: <strong>${escapeHtml(u.passId)}</strong> · Sent: ${escapeHtml(u.createdAt)}</div>
+                  </div>
+                  <span class="badge ${gateOpened ? "badge-green" : hodApproved ? "badge-blue" : "badge-amber"}">
+                    ${gateOpened ? "Gate Opened — Exited" : hodApproved ? "Approved & Informed by HOD" : "Pending HOD"}
+                  </span>
+                </div>
+
+                <div style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">Note: ${escapeHtml(u.note)}</div>
+
+                <div class="grid-3">
+                  <div class="step-card done-green">
+                    <div style="font-weight:700;color:#6ee7b7;">1. Pending HOD / Sent</div>
+                    <div class="item-meta">Pass ${escapeHtml(u.passId)} · ${escapeHtml(u.createdAt)}</div>
+                  </div>
+                  <div class="step-card ${hodApproved ? "done-blue" : ""}">
+                    <div style="font-weight:700;color:${hodApproved ? "#93c5fd" : "#fcd34d"};">
+                      2. ${hodApproved ? "Approved & Informed by HOD" : "Pending HOD"}
+                    </div>
+                    <div class="item-meta">
+                      ${hodApproved ? `${escapeHtml(u.acknowledgedBy)} · ${escapeHtml(u.acknowledgedAt)}` : "Waiting for HOD/Faculty"}
+                    </div>
+                  </div>
+                  <div class="step-card ${gateOpened ? "done-green" : ""}">
+                    <div style="font-weight:700;color:${gateOpened ? "#6ee7b7" : "#94a3b8"};">
+                      3. ${gateOpened ? "Gate Opened — Exited" : "Awaiting Gate Guard"}
+                    </div>
+                    <div class="item-meta">
+                      ${gateOpened ? `${escapeHtml(u.guardName)} · ${escapeHtml(u.gateOpenedAt)}` : "Guard clears gate exit"}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("") +
+        `</div>`;
+    }
+
+    function renderStaffUrgentLiveTracker() {
+      const container = document.getElementById("staffUrgentLiveList");
+      const badge = document.getElementById("staffUrgentSummaryBadge");
+
+      const pendingHod = appState.urgentLeaves.filter((u) => u.hodStatus !== "Approved & Informed by HOD").length;
+      const gateOpened = appState.urgentLeaves.filter((u) => u.gateStatus === "Gate Opened — Exited").length;
+      badge.textContent = `${pendingHod} Pending HOD · ${gateOpened} Gate Opened`;
+      badge.className = pendingHod > 0 ? "badge badge-rose" : "badge badge-green";
+
+      if (appState.urgentLeaves.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-title">No urgent leave alerts</p>
+            <p class="empty-sub">Urgent leave alerts submitted by students appear here immediately.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">` +
+        appState.urgentLeaves
+          .map((u) => {
+            const hodApproved = u.hodStatus === "Approved & Informed by HOD";
+            const gateOpened = u.gateStatus === "Gate Opened — Exited";
+            return `
+              <div class="item-box ${gateOpened ? "gate-opened-highlight" : !hodApproved ? "pending-highlight" : ""}">
+                <div class="item-top">
+                  <div>
+                    <div class="item-title">
+                      ${escapeHtml(u.studentName)} <span class="item-meta">(${escapeHtml(u.rollNo)} · ${escapeHtml(u.className)} Sec ${escapeHtml(u.section || "A")})</span>
+                      <span class="badge badge-amber" style="margin-left:4px;">${escapeHtml(u.passId)}</span>
+                    </div>
+                    <div class="item-meta">
+                      Reason: <strong style="color:#fda4af;">${escapeHtml(u.reason)}</strong> · ${escapeHtml(u.duration)} · Date: ${escapeHtml(u.leaveDate || "Today")} · Sent: ${escapeHtml(u.createdAt)}
+                    </div>
+                  </div>
+                  <span class="badge ${gateOpened ? "badge-green" : hodApproved ? "badge-blue" : "badge-rose"}">
+                    ${gateOpened ? "Gate Opened — Exited" : hodApproved ? "Approved & Informed by HOD" : "Pending HOD"}
+                  </span>
+                </div>
+
+                <div style="font-size:13px;color:#e2e8f0;margin-bottom:10px;">Note: ${escapeHtml(u.note)}</div>
+
+                <div class="grid-2" style="margin-bottom:10px;">
+                  <div class="step-card ${hodApproved ? "done-blue" : ""}">
+                    <div class="item-meta">HOD / Faculty Approval Status</div>
+                    <div style="font-weight:700;color:${hodApproved ? "#93c5fd" : "#fda4af"};">
+                      ${hodApproved ? `✓ Approved & Informed by ${escapeHtml(u.acknowledgedBy)} (${escapeHtml(u.acknowledgedAt)})` : "Pending HOD Approval"}
+                    </div>
+                  </div>
+                  <div class="step-card ${gateOpened ? "done-green" : ""}">
+                    <div class="item-meta">Gate Guard Exit Status</div>
+                    <div style="font-weight:700;color:${gateOpened ? "#6ee7b7" : "#fcd34d"};">
+                      ${gateOpened ? `🚪 Gate Opened — Exited by ${escapeHtml(u.guardName)} (${escapeHtml(u.gateOpenedAt)})` : "Awaiting Gate Guard"}
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${
+                    !hodApproved
+                      ? `<button type="button" class="btn btn-blue btn-sm" onclick="approveUrgentLeaveByHod('${u.id}')">✓ Approve &amp; Mark Informed</button>`
+                      : `<span class="badge badge-blue">✓ Approved &amp; Informed</span>`
+                  }
+                  <button type="button" class="btn btn-green btn-sm" onclick="openGateGuardModal()">
+                    🚧 Gate Guard Desk
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="confirmDeleteUrgentPass('${u.id}')">Remove</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("") +
+        `</div>`;
+    }
+
+    /* =====================================================================
+     * OVERVIEW, FACULTY ATTENDANCE REGISTER & STUDENT ROSTER
+     * ===================================================================== */
+    function computeStudentAttendance(student) {
+      const p = Number(student.presentCount || 0);
+      const l = Number(student.lateCount || 0);
+      const a = Number(student.absentCount || 0);
+      const total = p + l + a;
+      const pct = total > 0 ? (((p + l * 0.5) / total) * 100).toFixed(1) : "0.0";
+      return { p, l, a, total, percentage: Number(pct), pctText: pct };
+    }
+
+    function resetDraftAttendance() {
+      draftAttendance = {};
+      appState.students.forEach((s) => {
+        draftAttendance[s.id] = "P";
+      });
+    }
+
+    function setDraftStatus(studentId, status) {
+      draftAttendance[studentId] = status === "A" ? "A" : "P";
+      renderOverviewAttendanceAndRoster();
+    }
+
+    function getFilteredStaffStudents() {
+      const classFilter = document.getElementById("attClassFilter").value;
+      const sectionFilter = document.getElementById("attSectionFilter").value;
+      const lowFilter = document.getElementById("attLowFilter").value;
+      const query = (document.getElementById("attSearchInput").value || "").trim().toLowerCase();
+
+      return appState.students.filter((s) => {
+        const matchClass = classFilter === "ALL" || s.className === classFilter;
+        const matchSection = sectionFilter === "ALL" || normalizeSection(s.section) === sectionFilter;
+        const matchQuery = !query || s.name.toLowerCase().includes(query) || s.rollNo.toLowerCase().includes(query);
+        const att = computeStudentAttendance(s);
+        const isLow = att.total > 0 && att.percentage < 75;
+        const matchLow = lowFilter !== "LOW" || isLow;
+        return matchClass && matchSection && matchQuery && matchLow;
+      });
+    }
+
+    function markAllVisibleAttendance(status) {
+      const visible = getFilteredStaffStudents();
+      visible.forEach((s) => {
+        draftAttendance[s.id] = status === "A" ? "A" : "P";
+      });
+      renderOverviewAttendanceAndRoster();
+      showToast(`Marked ${visible.length} student(s) as ${status === "A" ? "Absent (A)" : "Present (P)"}.`);
+    }
+
+    function renderOverview() {
+      const isStaff = Boolean(sessionState && sessionState.type === "staff");
+      const statsGrid = document.getElementById("overviewStatsGrid");
+
+      if (isStaff) {
+        const totalStudents = appState.students.length;
+        const totalClasses = getAllConfiguredClasses().length;
+        const lowCount = appState.students.filter((s) => {
+          const att = computeStudentAttendance(s);
+          return att.total > 0 && att.percentage < 75;
+        }).length;
+        const totalDue = appState.students.reduce((sum, s) => sum + Math.max(0, Number(s.totalFee || 0) - Number(s.paidFee || 0)), 0);
+        const totalFines = appState.students.reduce((sum, s) => sum + Number(s.fine || 0), 0);
+        const avgAtt = totalStudents > 0
+          ? (appState.students.reduce((sum, s) => sum + computeStudentAttendance(s).percentage, 0) / totalStudents).toFixed(1)
+          : "0.0";
+
+        statsGrid.innerHTML = `
+          <div class="stat-box">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-val">${totalStudents}</div>
+            <div class="stat-meta">Across ${totalClasses} Class(es)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Average Attendance</div>
+            <div class="stat-val" style="color:#34d399;">${avgAtt}%</div>
+            <div class="stat-meta" style="color:#fda4af;">Low (&lt;75%): ${lowCount} student(s)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Fee Due</div>
+            <div class="stat-val" style="color:#fcd34d;">₹${totalDue.toLocaleString("en-IN")}</div>
+            <div class="stat-meta">Unpaid Balance</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Active Fines</div>
+            <div class="stat-val" style="color:#fda4af;">₹${totalFines.toLocaleString("en-IN")}</div>
+            <div class="stat-meta">Recorded Fines</div>
+          </div>
+        `;
+
+        renderGuardInlinePasses();
+        renderStaffUrgentLiveTracker();
+        renderOverviewAttendanceAndRoster();
+      } else {
+        const student = getCurrentStudent();
+        if (!student) return;
+        const att = computeStudentAttendance(student);
+        const due = Math.max(0, Number(student.totalFee || 0) - Number(student.paidFee || 0));
+        const fine = Number(student.fine || 0);
+
+        statsGrid.innerHTML = `
+          <div class="stat-box">
+            <div class="stat-label">Attendance</div>
+            <div class="stat-val" style="color:${att.total > 0 && att.percentage < 75 ? "#fda4af" : "#34d399"};">${att.pctText}%</div>
+            <div class="stat-meta">Attended ${att.p} of ${att.total} classes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Fee Paid</div>
+            <div class="stat-val">₹${Number(student.paidFee || 0).toLocaleString("en-IN")}</div>
+            <div class="stat-meta">Total ₹${Number(student.totalFee || 0).toLocaleString("en-IN")}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Fee Due</div>
+            <div class="stat-val" style="color:#fcd34d;">₹${due.toLocaleString("en-IN")}</div>
+            <div class="stat-meta">${due === 0 ? "Cleared" : "Pending Balance"}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Fine</div>
+            <div class="stat-val" style="color:#fda4af;">₹${fine.toLocaleString("en-IN")}</div>
+            <div class="stat-meta">${fine === 0 ? "No Fine" : escapeHtml(student.fineReason || "Fine applied")}</div>
+          </div>
+        `;
+
+        renderStudentGatePasses(student.id);
+
+        const stuSec = normalizeSection(student.section);
+        const stuLogs = appState.teachingLogs.filter(
+          (l) => l.className === student.className && (!l.section || l.section === "ALL" || normalizeSection(l.section) === stuSec)
+        );
+        const stuTests = appState.mockTests.filter((t) => t.studentId === student.id);
+
+        document.getElementById("studentAcademicSummary").innerHTML = `
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">${escapeHtml(student.name)}</h2>
+              <p class="card-sub">Roll No: ${escapeHtml(student.rollNo)} · ${escapeHtml(student.className)} · Section ${escapeHtml(stuSec)}</p>
+            </div>
+            <span class="badge badge-green">Read-Only Student Record</span>
+          </div>
+
+          <h3 class="card-title" style="font-size:15px;margin-bottom:10px;">Teaching Log — ${escapeHtml(student.className)} (Sec ${escapeHtml(stuSec)})</h3>
+          ${
+            stuLogs.length === 0
+              ? `<div class="empty-state" style="margin-bottom:16px;"><p class="empty-title">No teaching logs available</p><p class="empty-sub">Topics covered in your class &amp; section will appear here.</p></div>`
+              : `<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">` +
+                stuLogs
+                  .map(
+                    (l) => `
+                  <div class="item-box">
+                    <div class="item-top">
+                      <strong style="color:#60a5fa;">${escapeHtml(l.subject)}</strong>
+                      <span class="item-meta">${escapeHtml(l.date)} · ${escapeHtml(l.faculty || "")}</span>
+                    </div>
+                    <div style="font-size:13px;color:#e2e8f0;">Topic: ${escapeHtml(l.topic)}</div>
+                    ${l.homework ? `<div style="font-size:12.5px;color:#fcd34d;margin-top:4px;">Homework: ${escapeHtml(l.homework)}</div>` : ""}
+                  </div>
+                `
+                  )
+                  .join("") +
+                `</div>`
+          }
+
+          <h3 class="card-title" style="font-size:15px;margin-bottom:10px;">Mock Test Results</h3>
+          ${
+            stuTests.length === 0
+              ? `<div class="empty-state"><p class="empty-title">No mock test results yet</p><p class="empty-sub">Published test scores will appear here.</p></div>`
+              : `<div class="grid-2">` +
+                stuTests
+                  .map((t) => {
+                    const pct = t.maxScore > 0 ? Math.round((t.score / t.maxScore) * 100) : 0;
+                    const passed = pct >= 40;
+                    return `
+                      <div class="item-box">
+                        <div class="item-top">
+                          <div>
+                            <div class="item-title">${escapeHtml(t.title)}</div>
+                            <div class="item-meta">${escapeHtml(t.date)}</div>
+                          </div>
+                          <span class="badge ${passed ? "badge-green" : "badge-rose"}">${t.score}/${t.maxScore} (${pct}%) · ${passed ? "Pass" : "Needs Work"}</span>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join("") +
+                `</div>`
+          }
+        `;
+      }
+    }
+
+    function renderOverviewAttendanceAndRoster() {
+      const filtered = getFilteredStaffStudents();
+
+      // 1. Faculty Attendance Register Grid (Present P / Absent A toggles)
+      const attGrid = document.getElementById("studentAttendanceRegisterGrid");
+      if (filtered.length === 0) {
+        attGrid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <p class="empty-title">No matching students</p>
+            <p class="empty-sub">Adjust Class, Section, &lt;75% filter, or search text, or click "+ Add Student".</p>
+          </div>
+        `;
+      } else {
+        attGrid.innerHTML = filtered
+          .map((s) => {
+            const att = computeStudentAttendance(s);
+            const isLow = att.total > 0 && att.percentage < 75;
+            const mark = draftAttendance[s.id] === "A" ? "A" : "P";
+            return `
+              <div class="item-box">
+                <div class="item-top">
+                  <div>
+                    <div class="item-title">${escapeHtml(s.name)}</div>
+                    <div class="item-meta">${escapeHtml(s.rollNo)} · ${escapeHtml(s.className)} · Sec ${escapeHtml(s.section || "A")} · ${att.p}/${att.total} (${att.pctText}%)</div>
+                  </div>
+                  <span class="badge ${isLow ? "badge-rose" : "badge-green"}">${isLow ? "Low <75%" : "Regular"}</span>
+                </div>
+                <div class="att-row-2">
+                  <button type="button" class="att-btn ${mark === "P" ? "sel-P" : ""}" onclick="setDraftStatus('${s.id}', 'P')">Present (P)</button>
+                  <button type="button" class="att-btn ${mark === "A" ? "sel-A" : ""}" onclick="setDraftStatus('${s.id}', 'A')">Absent (A)</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // 2. Direct Student Directory & Roster Grid on Overview
+      const rosterGrid = document.getElementById("overviewRosterGrid");
+      if (!rosterGrid) return;
+      if (filtered.length === 0) {
+        rosterGrid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <p class="empty-title">No students in roster view</p>
+            <p class="empty-sub">Click "+ Add Student" above to register a student.</p>
+          </div>
+        `;
+        return;
+      }
+
+      rosterGrid.innerHTML = filtered
+        .map((s) => {
+          const att = computeStudentAttendance(s);
+          const due = Math.max(0, Number(s.totalFee || 0) - Number(s.paidFee || 0));
+          return `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${escapeHtml(s.name)} <span class="badge badge-blue">PIN: ${escapeHtml(s.pin)}</span></div>
+                  <div class="item-meta">${escapeHtml(s.rollNo)} · ${escapeHtml(s.className)} · Sec ${escapeHtml(s.section || "A")}</div>
+                </div>
+                <span class="badge ${att.total > 0 && att.percentage < 75 ? "badge-rose" : "badge-green"}">${att.p}/${att.total} (${att.pctText}%)</span>
+              </div>
+              <div class="item-meta" style="margin-bottom:10px;">
+                Paid: ₹${Number(s.paidFee || 0).toLocaleString("en-IN")} · Due: ₹${due.toLocaleString("en-IN")}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openEditStudentModal('${s.id}')">Edit</button>
+                <button type="button" class="btn btn-rose btn-sm" onclick="confirmDeleteStudent('${s.id}')">Delete</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function saveAttendanceSession(origin = "overview") {
+      const date = document.getElementById("attSessionDate").value;
+      const subject = document.getElementById("attSubjectInput").value.trim();
+      const classFilter = document.getElementById("attClassFilter").value;
+      const sectionFilter = document.getElementById("attSectionFilter").value;
+
+      if (!date) {
+        showToast("Please select an attendance date.");
+        return;
+      }
+      if (!subject) {
+        showToast("Please enter a subject name.");
+        return;
+      }
+
+      const targets = appState.students.filter((s) => {
+        const matchC = classFilter === "ALL" || s.className === classFilter;
+        const matchS = sectionFilter === "ALL" || normalizeSection(s.section) === sectionFilter;
+        return matchC && matchS;
+      });
+
+      if (targets.length === 0) {
+        showToast("No students match the selected Class & Section.");
+        return;
+      }
+
+      const entries = [];
+      targets.forEach((stu) => {
+        const mark = draftAttendance[stu.id] === "A" ? "A" : "P";
+        if (mark === "P") stu.presentCount = Number(stu.presentCount || 0) + 1;
+        else stu.absentCount = Number(stu.absentCount || 0) + 1;
+        entries.push({ studentId: stu.id, status: mark });
+      });
+
+      appState.attendanceSessions.unshift({
+        id: "sess-" + Date.now(),
+        date,
+        className: classFilter === "ALL" ? "All Classes" : classFilter,
+        section: sectionFilter === "ALL" ? "All Sections" : sectionFilter,
+        subject,
+        entries
+      });
+
+      document.getElementById("attSubjectInput").value = "";
+      saveAppState();
+      renderOverview();
+      if (activeTab === "subjects") renderAttendanceSessions();
+      showToast(`Attendance saved for ${subject} (${targets.length} student(s)).`);
+    }
+
+    function renderAttendanceSessions() {
+      const container = document.getElementById("attendanceSessionsList");
+      if (!container) return;
+      if (appState.attendanceSessions.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <p class="empty-title">No attendance sessions logged yet</p>
+            <p class="empty-sub">Saved attendance sessions appear here with delete &amp; count revert.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.attendanceSessions
+        .map((sess) => {
+          const p = sess.entries.filter((e) => e.status === "P").length;
+          const a = sess.entries.filter((e) => e.status === "A").length;
+          const secLabel = sess.section && sess.section !== "All Sections" ? ` · Sec ${escapeHtml(sess.section)}` : "";
+          return `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${escapeHtml(sess.subject)}</div>
+                  <div class="item-meta">${escapeHtml(sess.date)} · ${escapeHtml(sess.className)}${secLabel}</div>
+                </div>
+                <button type="button" class="btn btn-rose btn-sm" onclick="confirmDeleteSession('${sess.id}')">Delete &amp; Revert</button>
+              </div>
+              <div class="item-meta">Present: ${p} · Absent: ${a} (${sess.entries.length} students)</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function confirmDeleteSession(sessionId) {
+      openConfirmModal(
+        "Delete Attendance Session",
+        "Deleting this session will revert the marked Present and Absent counts for its students. Continue?",
+        () => {
+          const idx = appState.attendanceSessions.findIndex((s) => s.id === sessionId);
+          if (idx === -1) return;
+          const sess = appState.attendanceSessions[idx];
+          sess.entries.forEach((entry) => {
+            const stu = appState.students.find((s) => s.id === entry.studentId);
+            if (!stu) return;
+            if (entry.status === "P") stu.presentCount = Math.max(0, Number(stu.presentCount || 0) - 1);
+            else if (entry.status === "A") stu.absentCount = Math.max(0, Number(stu.absentCount || 0) - 1);
+          });
+          appState.attendanceSessions.splice(idx, 1);
+          saveAppState();
+          renderAttendanceSessions();
+          if (activeTab === "overview") renderOverview();
+          showToast("Session deleted and attendance counts reverted.");
+        },
+        "Delete & Revert"
+      );
+    }
+
+    /* =====================================================================
+     * FEES & FINES + ADD/EDIT STUDENT MODAL
+     * ===================================================================== */
+    function renderFeesAndFines() {
+      const grid = document.getElementById("feesCardsGrid");
+      const isStaff = Boolean(sessionState && sessionState.type === "staff");
+      const searchEl = document.getElementById("feesSearchInput");
+      const classFilterEl = document.getElementById("feesClassFilter");
+      const secFilterEl = document.getElementById("feesSectionFilter");
+
+      const query = isStaff && searchEl ? searchEl.value.trim().toLowerCase() : "";
+      const classFilter = isStaff && classFilterEl ? classFilterEl.value : "ALL";
+      const secFilter = isStaff && secFilterEl ? secFilterEl.value : "ALL";
+
+      let list = isStaff
+        ? appState.students
+        : appState.students.filter((s) => s.id === sessionState.studentId);
+
+      if (classFilter !== "ALL") list = list.filter((s) => s.className === classFilter);
+      if (secFilter !== "ALL") list = list.filter((s) => normalizeSection(s.section) === secFilter);
+      if (query) {
+        list = list.filter(
+          (s) =>
+            s.name.toLowerCase().includes(query) ||
+            s.rollNo.toLowerCase().includes(query) ||
+            s.className.toLowerCase().includes(query) ||
+            `sec ${normalizeSection(s.section)}`.includes(query)
+        );
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <p class="empty-title">No student records found</p>
+            <p class="empty-sub">Click "+ Add Student" or adjust your Class / Section / search filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((s) => {
+          const att = computeStudentAttendance(s);
+          const due = Math.max(0, Number(s.totalFee || 0) - Number(s.paidFee || 0));
+          const fine = Number(s.fine || 0);
+          return `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${escapeHtml(s.name)}</div>
+                  <div class="item-meta">${escapeHtml(s.rollNo)} · ${escapeHtml(s.className)} · <strong>Section ${escapeHtml(s.section || "A")}</strong> · Att: ${att.p}/${att.total} (${att.pctText}%)</div>
+                </div>
+                <span class="badge ${due === 0 && fine === 0 ? "badge-green" : "badge-amber"}">
+                  ${due === 0 && fine === 0 ? "Cleared" : "Due / Fine"}
+                </span>
+              </div>
+              <div style="font-size:13px;margin-bottom:6px;">
+                Paid: <strong style="color:#34d399;">₹${Number(s.paidFee || 0).toLocaleString("en-IN")}</strong> ·
+                Due: <strong style="color:#fcd34d;">₹${due.toLocaleString("en-IN")}</strong> ·
+                Total: <strong>₹${Number(s.totalFee || 0).toLocaleString("en-IN")}</strong>
+              </div>
+              <div style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">
+                Fine: <strong style="color:${fine > 0 ? "#fda4af" : "#94a3b8"};">₹${fine.toLocaleString("en-IN")}</strong>
+                ${s.fineReason ? ` · <span class="item-meta">${escapeHtml(s.fineReason)}</span>` : ""}
+              </div>
+              ${
+                isStaff
+                  ? `
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-green btn-sm" onclick="openFeePayModal('${s.id}')" ${due <= 0 ? "disabled" : ""}>Record Fee</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openFineModal('${s.id}')">Fine</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openEditStudentModal('${s.id}')">Edit</button>
+                  <button type="button" class="btn btn-rose btn-sm" onclick="confirmDeleteStudent('${s.id}')">Delete</button>
+                </div>
+              `
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openAddStudentModal() {
+      populateAllClassAndSectionSelects();
+      document.getElementById("studentModalTitle").textContent = "Add New Student";
+      document.getElementById("editingStudentId").value = "";
+      document.getElementById("studentForm").reset();
+      syncSectionDropdown("stuClassSelect", "stuSectionSelect", false);
+      document.getElementById("stuTotalClassesInput").value = "30";
+      document.getElementById("stuAttendedClassesInput").value = "24";
+      document.getElementById("stuFeePaidInput").value = "30000";
+      document.getElementById("stuFeeDueInput").value = "15000";
+      document.getElementById("stuFineInput").value = "0";
+      document.getElementById("studentModal").classList.remove("hidden");
+    }
+
+    function openEditStudentModal(studentId) {
+      const stu = appState.students.find((s) => s.id === studentId);
+      if (!stu) return;
+      ensureClassExists(stu.className, stu.section || "A");
+      populateAllClassAndSectionSelects();
+
+      const att = computeStudentAttendance(stu);
+      const due = Math.max(0, Number(stu.totalFee || 0) - Number(stu.paidFee || 0));
+
+      document.getElementById("studentModalTitle").textContent = "Edit Student";
+      document.getElementById("editingStudentId").value = stu.id;
+      document.getElementById("stuNameInput").value = stu.name;
+      document.getElementById("stuRollInput").value = stu.rollNo;
+      document.getElementById("stuClassSelect").value = stu.className;
+      syncSectionDropdown("stuClassSelect", "stuSectionSelect", false);
+      document.getElementById("stuSectionSelect").value = normalizeSection(stu.section);
+      document.getElementById("stuPinInput").value = stu.pin;
+      document.getElementById("stuTotalClassesInput").value = att.total;
+      document.getElementById("stuAttendedClassesInput").value = att.p;
+      document.getElementById("stuFeePaidInput").value = Number(stu.paidFee || 0);
+      document.getElementById("stuFeeDueInput").value = due;
+      document.getElementById("stuFineInput").value = Number(stu.fine || 0);
+      document.getElementById("stuFineReasonInput").value = stu.fineReason || "";
+      document.getElementById("studentModal").classList.remove("hidden");
+    }
+
+    function handleSaveStudent(event) {
+      event.preventDefault();
+      const editId = document.getElementById("editingStudentId").value.trim();
+      const name = document.getElementById("stuNameInput").value.trim();
+      const rollNo = document.getElementById("stuRollInput").value.trim().toUpperCase();
+      const className = document.getElementById("stuClassSelect").value.trim();
+      const section = normalizeSection(document.getElementById("stuSectionSelect").value);
+      const pin = document.getElementById("stuPinInput").value.trim();
+      const totalClasses = Number(document.getElementById("stuTotalClassesInput").value);
+      const attendedClasses = Number(document.getElementById("stuAttendedClassesInput").value);
+      const feePaid = Number(document.getElementById("stuFeePaidInput").value);
+      const feeDue = Number(document.getElementById("stuFeeDueInput").value);
+      const fine = Number(document.getElementById("stuFineInput").value || 0);
+      const fineReason = document.getElementById("stuFineReasonInput").value.trim();
+
+      if (!name || !rollNo || !className || !section) {
+        showToast("Full Name, Roll Number, Class, and Section are required.");
+        return;
+      }
+      if (pin.length < 4) {
+        showToast("4-digit PIN must be at least 4 characters.");
+        return;
+      }
+      if (isNaN(totalClasses) || totalClasses < 0 || isNaN(attendedClasses) || attendedClasses < 0) {
+        showToast("Enter valid Total Classes and Attended Classes.");
+        return;
+      }
+      if (attendedClasses > totalClasses) {
+        showToast("Attended Classes cannot exceed Total Classes.");
+        return;
+      }
+      if (isNaN(feePaid) || feePaid < 0 || isNaN(feeDue) || feeDue < 0) {
+        showToast("Enter valid Fee Paid and Fee Due amounts.");
+        return;
+      }
+      if (fine < 0 || (fine > 0 && !fineReason)) {
+        showToast("Please enter a reason when setting a fine.");
+        return;
+      }
+
+      const duplicate = appState.students.find((s) => s.rollNo.trim().toUpperCase() === rollNo && s.id !== editId);
+      if (duplicate) {
+        showToast(`Duplicate Roll Number: ${rollNo} already exists.`);
+        return;
+      }
+
+      ensureClassExists(className, section);
+      const computedTotalFee = feePaid + feeDue;
+      const computedAbsent = Math.max(0, totalClasses - attendedClasses);
+
+      if (editId) {
+        const stu = appState.students.find((s) => s.id === editId);
+        if (!stu) return;
+        stu.name = name;
+        stu.rollNo = rollNo;
+        stu.className = className;
+        stu.section = section;
+        stu.pin = pin;
+        stu.presentCount = attendedClasses;
+        stu.lateCount = 0;
+        stu.absentCount = computedAbsent;
+        stu.paidFee = feePaid;
+        stu.totalFee = computedTotalFee;
+        stu.fine = fine;
+        stu.fineReason = fine > 0 ? fineReason : "";
+        showToast(`Updated ${name} (${className} · Sec ${section}).`);
+      } else {
+        const newId = "stu-" + Date.now();
+        appState.students.push({
+          id: newId,
+          name,
+          rollNo,
+          className,
+          section,
+          pin,
+          presentCount: attendedClasses,
+          lateCount: 0,
+          absentCount: computedAbsent,
+          paidFee: feePaid,
+          totalFee: computedTotalFee,
+          fine,
+          fineReason: fine > 0 ? fineReason : ""
+        });
+        draftAttendance[newId] = "P";
+        showToast(`Added ${name} (${className} · Sec ${section}).`);
+      }
+
+      saveAppState();
+      populateAllClassAndSectionSelects();
+      closeModal("studentModal");
+      rerenderActiveView();
+    }
+
+    function confirmDeleteStudent(studentId) {
+      const stu = appState.students.find((s) => s.id === studentId);
+      if (!stu) return;
+      openConfirmModal(
+        "Delete Student",
+        `Remove ${stu.name} (${stu.rollNo} · ${stu.className} Sec ${stu.section || "A"}) and related records?`,
+        () => {
+          appState.students = appState.students.filter((s) => s.id !== studentId);
+          appState.mockTests = appState.mockTests.filter((t) => t.studentId !== studentId);
+          appState.urgentLeaves = appState.urgentLeaves.filter((u) => u.studentId !== studentId);
+          delete draftAttendance[studentId];
+          saveAppState();
+          populateAllClassAndSectionSelects();
+          rerenderActiveView();
+          showToast("Student deleted.");
+        },
+        "Delete Student"
+      );
+    }
+
+    function openFeePayModal(studentId) {
+      const stu = appState.students.find((s) => s.id === studentId);
+      if (!stu) return;
+      const due = Math.max(0, Number(stu.totalFee || 0) - Number(stu.paidFee || 0));
+      document.getElementById("payStudentId").value = stu.id;
+      document.getElementById("payStudentSummary").textContent =
+        `${stu.name} (${stu.rollNo} · Sec ${stu.section || "A"}) · Fee Due: ₹${due.toLocaleString("en-IN")}`;
+      document.getElementById("payAmountInput").value = "";
+      document.getElementById("payAmountInput").max = due;
+      document.getElementById("feePayModal").classList.remove("hidden");
+    }
+
+    function handleFeePayment(event) {
+      event.preventDefault();
+      const stuId = document.getElementById("payStudentId").value;
+      const amount = Number(document.getElementById("payAmountInput").value);
+      const stu = appState.students.find((s) => s.id === stuId);
+      if (!stu) return;
+      const due = Math.max(0, Number(stu.totalFee || 0) - Number(stu.paidFee || 0));
+      if (!amount || amount <= 0) {
+        showToast("Enter a payment amount greater than 0.");
+        return;
+      }
+      if (amount > due) {
+        showToast(`Payment cannot exceed due amount (₹${due.toLocaleString("en-IN")}).`);
+        return;
+      }
+      stu.paidFee = Number(stu.paidFee || 0) + amount;
+      saveAppState();
+      closeModal("feePayModal");
+      rerenderActiveView();
+      showToast("Fee payment recorded.");
+    }
+
+    function openFineModal(studentId) {
+      const stu = appState.students.find((s) => s.id === studentId);
+      if (!stu) return;
+      document.getElementById("fineStudentId").value = stu.id;
+      document.getElementById("fineStudentSummary").textContent =
+        `${stu.name} (${stu.rollNo} · Sec ${stu.section || "A"}) · Current Fine: ₹${Number(stu.fine || 0).toLocaleString("en-IN")}`;
+      document.getElementById("fineAddAmountInput").value = "";
+      document.getElementById("fineReasonInput").value = stu.fineReason || "";
+      document.getElementById("fineModal").classList.remove("hidden");
+    }
+
+    function handleFineUpdate(event) {
+      event.preventDefault();
+      const stuId = document.getElementById("fineStudentId").value;
+      const addAmt = Number(document.getElementById("fineAddAmountInput").value || 0);
+      const reason = document.getElementById("fineReasonInput").value.trim();
+      const stu = appState.students.find((s) => s.id === stuId);
+      if (!stu) return;
+      if (addAmt <= 0) {
+        showToast("Enter a fine amount greater than 0, or click Clear Fine.");
+        return;
+      }
+      if (!reason) {
+        showToast("Fine reason is required.");
+        return;
+      }
+      stu.fine = Number(stu.fine || 0) + addAmt;
+      stu.fineReason = reason;
+      saveAppState();
+      closeModal("fineModal");
+      rerenderActiveView();
+      showToast("Fine updated.");
+    }
+
+    function clearStudentFine() {
+      const stuId = document.getElementById("fineStudentId").value;
+      const stu = appState.students.find((s) => s.id === stuId);
+      if (!stu) return;
+      stu.fine = 0;
+      stu.fineReason = "";
+      saveAppState();
+      closeModal("fineModal");
+      rerenderActiveView();
+      showToast("Fine cleared.");
+    }
+
+    function openChangeStudentPinModal() {
+      document.getElementById("currentStudentPinInput").value = "";
+      document.getElementById("newStudentPinInput").value = "";
+      document.getElementById("changeStudentPinModal").classList.remove("hidden");
+    }
+
+    function handleStudentSelfPinChange(event) {
+      event.preventDefault();
+      const student = getCurrentStudent();
+      if (!student) return;
+      const curPin = document.getElementById("currentStudentPinInput").value.trim();
+      const newPin = document.getElementById("newStudentPinInput").value.trim();
+      if (curPin !== student.pin) {
+        showToast("Current PIN is incorrect.");
+        return;
+      }
+      if (newPin.length < 4) {
+        showToast("New PIN must be at least 4 characters.");
+        return;
+      }
+      student.pin = newPin;
+      saveAppState();
+      closeModal("changeStudentPinModal");
+      showToast("Your Student PIN has been updated.");
+    }
+
+    /* =====================================================================
+     * SUBJECTS & TEACHING LOG
+     * ===================================================================== */
+    function renderSubjectsAndLogs() {
+      renderAttendanceSessions();
+
+      const isStaff = Boolean(sessionState && sessionState.type === "staff");
+      const student = getCurrentStudent();
+      const stuSec = student ? normalizeSection(student.section) : "A";
+
+      const subjects = isStaff
+        ? appState.subjects
+        : appState.subjects.filter(
+            (s) => s.className === student.className && (!s.section || s.section === "ALL" || normalizeSection(s.section) === stuSec)
+          );
+
+      const subjContainer = document.getElementById("subjectsList");
+      if (subjects.length === 0) {
+        subjContainer.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <p class="empty-title">No subjects added</p>
+            <p class="empty-sub">Subjects for your class &amp; section will appear here.</p>
+          </div>
+        `;
+      } else {
+        subjContainer.innerHTML = subjects
+          .map((s) => {
+            const secText = s.section && s.section !== "ALL" ? `Sec ${escapeHtml(normalizeSection(s.section))}` : "All Sections";
+            return `
+              <div class="item-box">
+                <div class="item-title">${escapeHtml(s.name)}</div>
+                <div class="item-meta">${escapeHtml(s.className)} · ${secText} · ${escapeHtml(s.faculty)}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const logs = isStaff
+        ? appState.teachingLogs
+        : appState.teachingLogs.filter(
+            (l) => l.className === student.className && (!l.section || l.section === "ALL" || normalizeSection(l.section) === stuSec)
+          );
+
+      const logContainer = document.getElementById("teachingLogsList");
+      if (logs.length === 0) {
+        logContainer.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-title">No teaching logs available</p>
+            <p class="empty-sub">Daily lecture topics and homework notes will appear here.</p>
+          </div>
+        `;
+      } else {
+        logContainer.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">` +
+          logs
+            .map((l) => {
+              const secText = l.section && l.section !== "ALL" ? ` · Sec ${escapeHtml(normalizeSection(l.section))}` : "";
+              return `
+                <div class="item-box">
+                  <div class="item-top">
+                    <div>
+                      <div class="item-title">${escapeHtml(l.subject)}</div>
+                      <div class="item-meta">${escapeHtml(l.date)} · ${escapeHtml(l.className)}${secText} · ${escapeHtml(l.faculty || "")}</div>
+                    </div>
+                    ${
+                      isStaff
+                        ? `<button type="button" class="btn btn-rose btn-sm" onclick="confirmDeleteLog('${l.id}')">Delete</button>`
+                        : ""
+                    }
+                  </div>
+                  <div style="font-size:13px;color:#e2e8f0;">Topic: ${escapeHtml(l.topic)}</div>
+                  ${l.homework ? `<div style="font-size:12.5px;color:#fcd34d;margin-top:4px;">Homework: ${escapeHtml(l.homework)}</div>` : ""}
+                </div>
+              `;
+            })
+            .join("") +
+          `</div>`;
+      }
+    }
+
+    function handleAddSubject(event) {
+      event.preventDefault();
+      const className = document.getElementById("subjClassSelect").value;
+      const section = document.getElementById("subjSectionSelect").value || "ALL";
+      const name = document.getElementById("subjNameInput").value.trim();
+      const faculty = document.getElementById("subjFacultyInput").value.trim();
+      if (!name || !faculty) {
+        showToast("Please enter subject name and faculty name.");
+        return;
+      }
+      appState.subjects.push({ id: "sub-" + Date.now(), className, section, name, faculty });
+      document.getElementById("subjNameInput").value = "";
+      saveAppState();
+      renderSubjectsAndLogs();
+      showToast("Subject added.");
+    }
+
+    function handleAddTeachingLog(event) {
+      event.preventDefault();
+      const className = document.getElementById("logClassSelect").value;
+      const section = document.getElementById("logSectionSelect").value || "ALL";
+      const subject = document.getElementById("logSubjectInput").value.trim();
+      const topic = document.getElementById("logTopicInput").value.trim();
+      const homework = document.getElementById("logHomeworkInput").value.trim();
+      if (!subject || !topic) {
+        showToast("Subject and topic are required.");
+        return;
+      }
+      appState.teachingLogs.unshift({
+        id: "log-" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        className,
+        section,
+        subject,
+        topic,
+        homework,
+        faculty: sessionState ? sessionState.name : "Faculty"
+      });
+      document.getElementById("logTopicInput").value = "";
+      document.getElementById("logHomeworkInput").value = "";
+      saveAppState();
+      renderSubjectsAndLogs();
+      showToast("Teaching log saved.");
+    }
+
+    function confirmDeleteLog(logId) {
+      openConfirmModal(
+        "Delete Teaching Log",
+        "Are you sure you want to delete this teaching log entry?",
+        () => {
+          appState.teachingLogs = appState.teachingLogs.filter((l) => l.id !== logId);
+          saveAppState();
+          renderSubjectsAndLogs();
+          showToast("Teaching log deleted.");
+        },
+        "Delete Log"
+      );
+    }
+
+    /* =====================================================================
+     * MOCK TESTS
+     * ===================================================================== */
+    function renderMockTests() {
+      const isStaff = Boolean(sessionState && sessionState.type === "staff");
+      const container = document.getElementById("mockTestsList");
+      const tests = isStaff
+        ? appState.mockTests
+        : appState.mockTests.filter((t) => t.studentId === sessionState.studentId);
+
+      if (tests.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <p class="empty-title">No mock test results found</p>
+            <p class="empty-sub">Recorded test assessments will appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = tests
+        .map((t) => {
+          const stu = appState.students.find((s) => s.id === t.studentId);
+          const pct = t.maxScore > 0 ? Math.round((t.score / t.maxScore) * 100) : 0;
+          const passed = pct >= 40;
+          return `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${escapeHtml(t.title)}</div>
+                  <div class="item-meta">${stu ? `${escapeHtml(stu.name)} (${escapeHtml(stu.rollNo)} · Sec ${escapeHtml(stu.section || "A")}) · ` : ""}${escapeHtml(t.date)}</div>
+                </div>
+                ${
+                  isStaff
+                    ? `<button type="button" class="btn btn-rose btn-sm" onclick="confirmDeleteMockTest('${t.id}')">Delete</button>`
+                    : ""
+                }
+              </div>
+              <span class="badge ${passed ? "badge-green" : "badge-rose"}">${t.score}/${t.maxScore} (${pct}%) · ${passed ? "Pass" : "Needs Work"}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function handleAddMockTest(event) {
+      event.preventDefault();
+      const studentId = document.getElementById("testStudentSelect").value;
+      const title = document.getElementById("testTitleInput").value.trim();
+      const score = Number(document.getElementById("testScoreInput").value);
+      const maxScore = Number(document.getElementById("testMaxInput").value);
+
+      if (!studentId || !title) {
+        showToast("Please select a student and enter a test title.");
+        return;
+      }
+      if (isNaN(score) || isNaN(maxScore) || maxScore <= 0 || score < 0 || score > maxScore) {
+        showToast("Enter valid marks (0 to maximum marks).");
+        return;
+      }
+
+      appState.mockTests.unshift({
+        id: "mt-" + Date.now(),
+        studentId,
+        title,
+        score,
+        maxScore,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      document.getElementById("testTitleInput").value = "";
+      document.getElementById("testScoreInput").value = "";
+      document.getElementById("testMaxInput").value = "";
+      saveAppState();
+      renderMockTests();
+      showToast("Mock test score saved.");
+    }
+
+    function confirmDeleteMockTest(testId) {
+      openConfirmModal(
+        "Delete Mock Test Result",
+        "Are you sure you want to delete this mock test record?",
+        () => {
+          appState.mockTests = appState.mockTests.filter((t) => t.id !== testId);
+          saveAppState();
+          renderMockTests();
+          showToast("Mock test deleted.");
+        },
+        "Delete Test"
+      );
+    }
+
+    /* =====================================================================
+     * BACKUP, RESTORE & SETUP
+     * ===================================================================== */
+    function openBackupModal() {
+      document.getElementById("modalCloudUrlInput").value = getCloudDbUrl();
+      document.getElementById("collegeNameInput").value = appState.collegeName;
+      const staffSel = document.getElementById("staffPinUserSelect");
+      staffSel.innerHTML = appState.staffUsers
+        .map((u) => `<option value="${escapeHtml(u.username)}">${escapeHtml(u.name)} (${escapeHtml(u.username)})</option>`)
+        .join("");
+      document.getElementById("newStaffPinInput").value = "";
+      updateCloudBadgeUi();
+      document.getElementById("backupModal").classList.remove("hidden");
+    }
+
+    function updateCollegeName() {
+      const name = document.getElementById("collegeNameInput").value.trim();
+      if (!name) {
+        showToast("College name cannot be empty.");
+        return;
+      }
+      appState.collegeName = name;
+      saveAppState();
+      syncHeaderAndPermissions();
+      showToast("College name updated.");
+    }
+
+    function updateStaffPin() {
+      const username = document.getElementById("staffPinUserSelect").value;
+      const newPin = document.getElementById("newStaffPinInput").value.trim();
+      if (newPin.length < 4) {
+        showToast("Staff PIN must be at least 4 characters.");
+        return;
+      }
+      const user = appState.staffUsers.find((u) => u.username === username);
+      if (!user) return;
+      user.pin = newPin;
+      document.getElementById("newStaffPinInput").value = "";
+      saveAppState();
+      showToast(`PIN updated for ${user.name}.`);
+    }
+
+    function downloadJsonBackup() {
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `attendease-backup-${stamp}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup downloaded.");
+    }
+
+    function restoreJsonBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.students) || !Array.isArray(parsed.staffUsers)) {
+            showToast("Invalid backup file format.");
+            return;
+          }
+          openConfirmModal(
+            "Restore JSON Backup",
+            "This will overwrite current portal records with the selected backup file. Continue?",
+            () => {
+              saveAppState({
+                ...createDefaultData(),
+                ...parsed
+              });
+              resetDraftAttendance();
+              syncHeaderAndPermissions();
+              rerenderActiveView();
+              closeModal("backupModal");
+              showToast("Backup restored successfully.");
+            },
+            "Restore Data"
+          );
+        } catch (err) {
+          showToast("Could not parse JSON file.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmClearDemoData() {
+      openConfirmModal(
+        "Clear Demo Data",
+        "This will remove all student, urgent leave, attendance session, subject, teaching log, and mock test records while keeping classes and staff accounts. Continue?",
+        () => {
+          appState.students = [];
+          appState.urgentLeaves = [];
+          appState.attendanceSessions = [];
+          appState.subjects = [];
+          appState.teachingLogs = [];
+          appState.mockTests = [];
+          draftAttendance = {};
+          saveAppState();
+          populateAllClassAndSectionSelects();
+          syncHeaderAndPermissions();
+          rerenderActiveView();
+          closeModal("backupModal");
+          showToast("Demo data cleared.");
+        },
+        "Clear Data"
+      );
+    }
+
+    function confirmLoadSampleData() {
+      openConfirmModal(
+        "Load Sample Data",
+        "This will replace current records with default sample data. Continue?",
+        () => {
+          const staff = appState.staffUsers;
+          const college = appState.collegeName;
+          const fresh = createDefaultData();
+          fresh.staffUsers = staff;
+          fresh.collegeName = college;
+          saveAppState(fresh);
+          resetDraftAttendance();
+          syncHeaderAndPermissions();
+          rerenderActiveView();
+          closeModal("backupModal");
+          showToast("Sample data loaded.");
+        },
+        "Load Sample"
+      );
+    }
+
+    /* =====================================================================
+     * CROSS-TAB STORAGE LISTENER & INITIALIZATION
+     * ===================================================================== */
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEY) {
+        appState = loadLocalState();
+        if (sessionState) {
+          syncHeaderAndPermissions();
+          rerenderActiveView();
+        } else {
+          document.getElementById("loginCollegeName").textContent = appState.collegeName;
+        }
+      }
+    });
+
+    (function init() {
+      appState = loadLocalState();
+      document.getElementById("loginCollegeName").textContent = appState.collegeName;
+      resetDraftAttendance();
+      switchLoginMode("student");
+      updateCloudBadgeUi();
+      startCloudPolling();
+    })();
+  </script>
+</body>
+</html>
